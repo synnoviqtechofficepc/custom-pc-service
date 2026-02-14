@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Complete Guide to Building Your First Gaming PC - PC Builder Pro
+    </title>
+    <link rel="stylesheet" href="stylelo.css" />
+
+    <link rel="stylesheet" href="style.css" />
+    <!-- Add these CSS files -->
+    <link rel="stylesheet" href="theme-toggle.css" />
+    <link rel="stylesheet" href="theme-override.css" />
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="responsive.css" />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Article Page Specific Styles */
+      .blog-hero {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url('https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: var(--spacing-xl) 0;
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .article-header {
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .article-header img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: var(--radius-lg);
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .article-meta {
+        display: flex;
+        gap: var(--spacing-lg);
+        align-items: center;
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .author-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+
+      .article-content {
+        line-height: 1.8;
+        font-size: 1.1rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .article-content h2,
+      .article-content h3 {
+        margin: var(--spacing-xl) 0 var(--spacing-lg);
+        color: var(--text-main, #1e293b);
+      }
+
+      .article-content p {
+        margin-bottom: var(--spacing-lg);
+        color: var(--text-muted, #333);
+      }
+
+      .article-content ul,
+      .article-content ol {
+        margin-bottom: var(--spacing-lg);
+        padding-left: var(--spacing-xl);
+      }
+
+      .article-content li {
+        margin-bottom: var(--spacing-sm);
+        color: var(--text-muted, #333);
+      }
+
+      .article-content img {
+        max-width: 100%;
+        border-radius: var(--radius-md);
+        margin: var(--spacing-lg) 0;
+      }
+
+      .article-actions {
+        display: flex;
+        gap: var(--spacing-md);
+        margin: var(--spacing-xl) 0;
+        padding: var(--spacing-lg) 0;
+        border-top: 1px solid var(--border-color, #e2e8f0);
+        border-bottom: 1px solid var(--border-color, #e2e8f0);
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .action-btn {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm) var(--spacing-md);
+        background: var(--bg-surface, #f8fafc);
+        border: 1px solid var(--border-color, #e2e8f0);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        transition: all 0.3s;
+        color: var(--text-main, #1e293b);
+      }
+
+      .action-btn:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .comments-section {
+        margin: var(--spacing-xl) 0;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .comments-section h3 {
+        color: var(--text-main, #1e293b);
+      }
+
+      .comment-form {
+        background: var(--bg-surface, white);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-lg);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: var(--spacing-lg);
+        border: 1px solid var(--border-color, #e2e8f0);
+      }
+
+      .comment-form h4 {
+        color: var(--text-main, #1e293b);
+      }
+
+      .comment {
+        background: var(--bg-surface, white);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-lg);
+        margin-bottom: var(--spacing-lg);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-color, #e2e8f0);
+      }
+
+      .comment-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: var(--spacing-md);
+      }
+
+      .comment-author {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+      }
+
+      .comment-author h5 {
+        color: var(--text-main, #1e293b);
+      }
+
+      .comment p {
+        color: var(--text-muted, #64748b);
+      }
+
+      .comment-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--bg-light, #f8fafc);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        color: var(--text-main, #1e293b);
+      }
+
+      .comment-actions {
+        display: flex;
+        gap: var(--spacing-md);
+        margin-top: var(--spacing-md);
+      }
+
+      .comment-action {
+        background: none;
+        border: none;
+        color: var(--secondary);
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .comment-action:hover {
+        color: var(--primary);
+      }
+
+      .save-article {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .save-article.saved {
+        color: var(--danger);
+      }
+
+      .reading-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: #e2e8f0;
+        z-index: 1000;
+      }
+
+      .reading-progress-bar {
+        height: 100%;
+        background: var(--primary);
+        width: 0%;
+        transition: width 0.3s;
+      }
+
+      .article-navigation {
+        max-width: 800px;
+        margin: var(--spacing-xl) auto;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid var(--border-color, #e2e8f0);
+        padding-top: var(--spacing-lg);
+      }
+
+      .nav-article {
+        display: flex;
+        flex-direction: column;
+        max-width: 300px;
+      }
+
+      .nav-article.prev {
+        text-align: left;
+      }
+
+      .nav-article.next {
+        text-align: right;
+      }
+
+      .nav-label {
+        font-size: 0.9rem;
+        color: var(--secondary);
+        margin-bottom: var(--spacing-xs);
+      }
+
+      .nav-article a {
+        color: var(--text-muted, #64748b);
+      }
+
+      /* Blog Card Layout - FIXED FOR DARK THEME */
+      .blog-card {
+        background: var(--bg-surface, #ffffff);
+        border-radius: var(--radius-lg, 1rem);
+        padding: var(--spacing-xl, 2rem);
+        box-shadow: var(--shadow-md);
+        max-width: 850px;
+        margin: 0 auto;
+        border: 1px solid var(--border-color, #e2e8f0);
+      }
+
+      .blog-card h1,
+      .blog-card h2,
+      .blog-card h3,
+      .blog-card h4 {
+        color: var(--text-main, #1e293b);
+      }
+
+      .blog-card p,
+      .blog-card li {
+        color: var(--text-muted, #64748b);
+      }
+
+      .blog-card strong {
+        color: var(--text-main, #1e293b);
+      }
+
+      .mb-4 {
+        margin-bottom: 2rem !important;
+      }
+
+      /* Dark theme specific fixes */
+      [data-theme='dark'] .blog-card {
+        background: #1e293b;
+        border-color: #334155;
+      }
+
+      [data-theme='dark'] .blog-card h1,
+      [data-theme='dark'] .blog-card h2,
+      [data-theme='dark'] .blog-card h3,
+      [data-theme='dark'] .blog-card h4 {
+        color: #f1f5f9;
+      }
+
+      [data-theme='dark'] .blog-card p,
+      [data-theme='dark'] .blog-card li {
+        color: #cbd5e1;
+      }
+
+      [data-theme='dark'] .blog-card strong {
+        color: #f1f5f9;
+      }
+
+      [data-theme='dark'] .article-content h2,
+      [data-theme='dark'] .article-content h3 {
+        color: #f1f5f9;
+      }
+
+      [data-theme='dark'] .article-content p,
+      [data-theme='dark'] .article-content li {
+        color: #cbd5e1;
+      }
+
+      [data-theme='dark'] .comment {
+        background: #1e293b;
+        border-color: #334155;
+      }
+
+      [data-theme='dark'] .comment-form {
+        background: #1e293b;
+        border-color: #334155;
+      }
+
+      [data-theme='dark'] .comment-avatar {
+        background: #334155;
+        color: #f1f5f9;
+      }
+
+      [data-theme='dark'] .action-btn {
+        background: #1e293b;
+        border-color: #334155;
+        color: #f1f5f9;
+      }
+
+      @media (max-width: 768px) {
+        .blog-card {
+           padding: var(--spacing-lg, 1.5rem);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress">
+      <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <!-- UNIFIED HEADER -->
+    <header class="sticky-header">
+      <nav class="navbar container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-desktop"></i> PC Builder Pro
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item-dropdown">
+            <a href="index.html" class="nav-link">Home <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <a href="index.html" class="dropdown-item"><i class="fas fa-house"></i> Home 1</a>
+              <a href="home-v2.html" class="dropdown-item"><i class="fas fa-bolt"></i> Home 2</a>
+            </div>
+          </li>
+          <li><a href="products.html" class="nav-link">Components</a></li>
+          <li><a href="blogs.html" class="nav-link active">Blog & Guides</a></li>
+          <li><a href="aboutus.html" class="nav-link">About Us</a></li>
+          <li class="mobile-only">
+            <a href="#" id="themeToggleMobile" class="nav-link">
+              <i class="fas fa-moon"></i> Theme
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="#" id="rtlToggleMobile" class="nav-link">
+              <i class="fas fa-language"></i> RTL
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="cart.html" class="nav-link">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-user"></i> Dashboard
+            </a>
+          </li>
+        </ul>
+
+        <button class="hamburger" id="hamburger-menu" title="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="header-actions">
+          <div class="cart-icon" onclick="window.location.href = 'cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </div>
+          <button
+            id="themeToggleHeader"
+            class="header-btn"
+            title="Toggle Theme"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="rtlToggleHeader" class="header-btn" title="Toggle RTL">
+            <i class="fas fa-language"></i>
+          </button>
+          <a href="dashboard.html" class="header-btn" title="Dashboard">
+            <i class="fas fa-user"></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="blog-hero">
+      <div class="container">
+        <h1>Complete Guide to Building Your First Gaming PC</h1>
+        <p class="mt-2">Expert step-by-step tutorial for beginners</p>
+      </div>
+    </section>
+
+    <!-- Main Article Content -->
+    <section class="container">
+
+      <!-- Single Article View -->
+      <div id="articleDetailView">
+        <div class="article-header">
+          <img
+            src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+            alt="Building a Gaming PC"
+          />
+          <div class="d-flex justify-between align-center" style="max-width: 850px; margin: 0 auto;">
+            <div class="article-meta">
+              <div class="author-avatar">AC</div>
+              <div>
+                <h4 style="color: var(--text-main);">Alex Chen</h4>
+                <p class="text-secondary">
+                  Lead Builder • Oct 15, 2024 • 15 min read
+                </p>
+              </div>
+            </div>
+            <button class="save-article" onclick="toggleSave(1)" id="saveBtn1" style="position: static;">
+              <i class="far fa-bookmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="article-content">
+          <div class="blog-card mb-4">
+            <h1>Complete Guide to Building Your First Gaming PC in 2024</h1>
+            <p>
+              Building your first gaming PC can be intimidating, but with this
+              comprehensive guide, you'll be up and running in no time. We'll walk
+              you through every step of the process from planning your build to
+              installing software and optimizing performance.
+            </p>
+          </div>
+
+          <div class="blog-card mb-4">
+            <h2>1. Planning Your Build</h2>
+            <p>
+              Before buying any components, determine your budget and goals. Are
+              you building for 1080p gaming, 4K gaming, or perhaps streaming and
+              content creation?
+            </p>
+            <p><strong>Key considerations:</strong></p>
+            <ul>
+              <li>
+                <strong>Budget:</strong> Set a realistic budget including
+                peripherals
+              </li>
+              <li>
+                <strong>Purpose:</strong> Gaming, streaming, video editing, or
+                all-around use
+              </li>
+              <li>
+                <strong>Performance targets:</strong> Frame rates and resolution
+                goals
+              </li>
+              <li><strong>Future-proofing:</strong> Consider upgrade paths</li>
+            </ul>
+          </div>
+
+          <div class="blog-card mb-4">
+            <h2>2. Choosing Components</h2>
+            <p>Here's what you'll need for a complete gaming PC:</p>
+
+            <h3>CPU (Processor)</h3>
+            <p>
+              The brain of your computer. For gaming, look for high single-core
+              performance. Popular choices include Intel Core i5/i7/i9 series and
+              AMD Ryzen 5/7/9 series.
+            </p>
+
+            <h3>GPU (Graphics Card)</h3>
+            <p>
+              Most important for gaming performance. NVIDIA GeForce RTX and AMD
+              Radeon RX series are the main competitors. Consider VRAM
+              requirements for your target resolution.
+            </p>
+
+            <h3>Motherboard</h3>
+            <p>
+              Choose based on your CPU socket type. Consider features like PCIe
+              slots, M.2 slots, USB ports, and Wi-Fi capabilities.
+            </p>
+
+            <h3>RAM (Memory)</h3>
+            <p>
+              16GB is the sweet spot for gaming in 2024. 32GB if you're streaming
+              or doing content creation. DDR4 vs DDR5 depends on your motherboard
+              and budget.
+            </p>
+
+            <h3>Storage</h3>
+            <p>
+              NVMe SSDs for your operating system and games. Consider adding a
+              larger HDD or SATA SSD for additional storage.
+            </p>
+
+            <h3>Power Supply</h3>
+            <p>
+              Don't skimp on quality! Get a reliable PSU with sufficient wattage
+              (add up all component requirements plus headroom). 80 Plus
+              certification is recommended.
+            </p>
+
+            <h3>Case</h3>
+            <p>
+              Consider airflow, size compatibility (for your components), and
+              aesthetics. Make sure it supports your motherboard size (ATX,
+              Micro-ATX, Mini-ITX).
+            </p>
+
+            <h3>Cooling Solution</h3>
+            <p>
+              Stock coolers work, but aftermarket air or liquid cooling provides
+              better thermal performance and quieter operation.
+            </p>
+
+            <img
+              src="https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              alt="PC Components"
+              style="width: 100%; height: auto"
+            />
+          </div>
+
+          <div class="blog-card mb-4">
+            <h2>3. Assembly Process</h2>
+            <p>Follow these steps in order for a smooth build process:</p>
+            <ol>
+              <li>
+                <strong>Prepare your workspace:</strong> Clear, well-lit area with
+                anti-static mat if possible
+              </li>
+              <li>
+                <strong>Install CPU on motherboard:</strong> Align the triangle
+                marker, don't force it
+              </li>
+              <li>
+                <strong>Install RAM:</strong> Press firmly until clips snap into
+                place
+              </li>
+              <li>
+                <strong>Install M.2 SSD (if applicable):</strong> Screw into place
+                on motherboard
+              </li>
+              <li>
+                <strong>Mount motherboard in case:</strong> Use standoffs and all
+                screws
+              </li>
+              <li>
+                <strong>Install power supply:</strong> Fan facing down or up
+                depending on case design
+              </li>
+              <li>
+                <strong>Install storage drives:</strong> Secure HDDs/SSDs in drive
+                bays
+              </li>
+              <li>
+                <strong>Install graphics card:</strong> Remove case slots, insert
+                into PCIe slot, secure with screws
+              </li>
+              <li>
+                <strong>Cable management:</strong> Route cables neatly, use zip
+                ties
+              </li>
+            </ol>
+          </div>
+
+          <div class="blog-card mb-4">
+            <h2>4. First Boot & Software Setup</h2>
+            <p>Once assembled, you'll need to:</p>
+            <ul>
+              <li>
+                <strong>Enter BIOS/UEFI:</strong> Press DEL or F2 during startup
+              </li>
+              <li>
+                <strong>Enable XMP/DOCP:</strong> For RAM running at advertised
+                speeds
+              </li>
+              <li>
+                <strong>Check temperatures:</strong> Ensure cooling is working
+                properly
+              </li>
+              <li>
+                <strong>Install operating system:</strong> Create bootable USB,
+                install Windows/Linux
+              </li>
+              <li>
+                <strong>Update drivers:</strong> GPU, chipset, and other hardware
+                drivers
+              </li>
+              <li>
+                <strong>Install essential software:</strong> Web browser, game
+                launchers, monitoring tools
+              </li>
+              <li>
+                <strong>Optimize settings:</strong> Power settings, game
+                optimization, RGB control
+              </li>
+            </ul>
+          </div>
+
+          <div class="blog-card mb-4">
+            <h2>5. Common Mistakes to Avoid</h2>
+            <p>New builders often make these errors:</p>
+            <ul>
+              <li>Forgetting to install I/O shield before motherboard</li>
+              <li>Not connecting all power cables (CPU, GPU, motherboard)</li>
+              <li>Forgetting to enable XMP for RAM</li>
+              <li>Poor cable management affecting airflow</li>
+              <li>
+                Installing drivers from manufacturer instead of chipset
+                manufacturer
+              </li>
+              <li>Overlooking case fan configuration</li>
+            </ul>
+          </div>
+
+          <div class="blog-card mb-4">
+            <h2>6. Testing & Benchmarking</h2>
+            <p>After setup, run these tests:</p>
+            <ul>
+              <li>
+                <strong>Temperature monitoring:</strong> Use HWMonitor or similar
+              </li>
+              <li><strong>Stress testing:</strong> Prime95, FurMark, 3DMark</li>
+              <li>
+                <strong>Game benchmarks:</strong> Test with your favorite games
+              </li>
+              <li>
+                <strong>Stability testing:</strong> Run overnight if possible
+              </li>
+            </ul>
+          </div>
+
+          <div class="blog-card mb-4">
+            <p>
+              <strong>Remember:</strong> Take your time, follow anti-static
+              precautions, and don't force components. If something doesn't fit
+              easily, check the orientation. Happy building!
+            </p>
+          </div>
+        </div>
+
+        <!-- Article Navigation -->
+        <div class="article-navigation">
+          <div class="nav-article prev">
+            <span class="nav-label">Previous Article</span>
+            <a href="#">Best Budget Gaming Builds 2024</a>
+          </div>
+          <div class="nav-article next">
+            <span class="nav-label">Next Article</span>
+            <a href="#">GPU Overclocking Guide</a>
+          </div>
+        </div>
+
+        <div class="comments-section">
+          <h3>Comments (42)</h3>
+
+          <div class="comment-form">
+            <h4>Leave a Comment</h4>
+            <div class="form-group mt-2">
+              <input
+                type="text"
+                class="form-control mb-2"
+                placeholder="Your name"
+              />
+              <input
+                type="email"
+                class="form-control mb-2"
+                placeholder="Your email"
+              />
+              <textarea
+                class="form-control"
+                rows="4"
+                placeholder="Share your thoughts or ask questions..."
+              ></textarea>
+            </div>
+            <button class="btn btn-primary mt-2">Post Comment</button>
+          </div>
+
+          <div class="comment">
+            <div class="comment-header">
+              <div class="comment-author">
+                <div class="comment-avatar">JD</div>
+                <div>
+                  <h5>John Doe</h5>
+                  <p class="text-secondary">2 days ago</p>
+                </div>
+              </div>
+              <div class="comment-rating">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+              </div>
+            </div>
+            <p>
+              Great guide! I built my first PC using this tutorial and
+              everything worked perfectly. The step-by-step instructions were
+              clear, especially the cable management section.
+            </p>
+            <div class="comment-actions">
+              <button class="comment-action">Like (24)</button>
+              <button class="comment-action">Reply</button>
+            </div>
+          </div>
+
+          <div class="comment">
+            <div class="comment-header">
+              <div class="comment-author">
+                <div class="comment-avatar">SR</div>
+                <div>
+                  <h5>Sarah Miller</h5>
+                  <p class="text-secondary">5 days ago</p>
+                </div>
+              </div>
+              <div class="comment-rating">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="far fa-star text-warning"></i>
+              </div>
+            </div>
+            <p>
+              Thanks for including the common mistakes section! I almost forgot
+              the I/O shield. One question: what thermal paste would you
+              recommend for a Ryzen 7 7800X3D?
+            </p>
+            <div class="comment-actions">
+              <button class="comment-action">Like (18)</button>
+              <button class="comment-action">Reply</button>
+            </div>
+          </div>
+
+          <div class="comment">
+            <div class="comment-header">
+              <div class="comment-author">
+                <div class="comment-avatar">MG</div>
+                <div>
+                  <h5>Mike Garcia</h5>
+                  <p class="text-secondary">1 week ago</p>
+                </div>
+              </div>
+              <div class="comment-rating">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+              </div>
+            </div>
+            <p>
+              Built my son's first gaming PC using this guide. The pictures
+              really helped. We went with an RTX 4060 and Ryzen 5 7600X, and
+              he's getting 144+ FPS in Fortnite. Thanks!
+            </p>
+            <div class="comment-actions">
+              <button class="comment-action">Like (31)</button>
+              <button class="comment-action">Reply</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // DOM Elements
+      const readingProgress = document.getElementById('readingProgress')
+      let isArticleSaved = false
+
+      // Initialize article page
+      function initializeArticle() {
+        updateReadingProgress()
+        setupEventListeners()
+      }
+
+      // Toggle save article
+      function toggleSave(articleId) {
+        isArticleSaved = !isArticleSaved
+        const saveBtn = document.getElementById(`saveBtn${articleId}`)
+        if (saveBtn) {
+          saveBtn.classList.toggle('saved')
+          saveBtn.innerHTML = `<i class="${isArticleSaved ? 'fas' : 'far'} fa-bookmark"></i>`
+
+          showNotification(
+            isArticleSaved ? 'Article saved for later' : 'Article removed from saved',
+            'success',
+          )
+        }
+      }
+
+      // Like article
+      function likeArticle(articleId) {
+        showNotification('Thanks for your feedback!', 'success')
+      }
+
+      // Show notification
+      function showNotification(message, type) {
+        const notification = document.createElement('div')
+        notification.className = `notification notification-${type}`
+        notification.textContent = message
+        notification.style.cssText = `
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          background: ${type === 'success' ? 'var(--success)' : type === 'warning' ? 'var(--warning)' : 'var(--primary)'};
+          color: white;
+          padding: 1rem;
+          border-radius: var(--radius-md);
+          z-index: 2000;
+          animation: slideIn 0.3s ease;
+        `
+
+        document.body.appendChild(notification)
+
+        setTimeout(() => {
+          notification.style.animation = 'slideOut 0.3s ease'
+          setTimeout(() => notification.remove(), 300)
+        }, 3000)
+      }
+
+      // Reading progress
+      function updateReadingProgress() {
+        const windowHeight = window.innerHeight
+        const documentHeight =
+          document.documentElement.scrollHeight - windowHeight
+        const scrolled = window.scrollY
+        const progress = (scrolled / documentHeight) * 100
+        if (readingProgress) {
+          readingProgress.style.width = `${progress}%`
+        }
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        // Reading progress
+        window.addEventListener('scroll', updateReadingProgress)
+
+        // Add CSS animation for notifications
+        if (!document.querySelector('#notification-animations')) {
+          const style = document.createElement('style')
+          style.id = 'notification-animations'
+          style.textContent = `
+            @keyframes slideIn {
+              from {
+                transform: translateX(100%);
+                opacity: 0;
+              }
+              to {
+                transform: translateX(0);
+                opacity: 1;
+              }
+            }
+            
+            @keyframes slideOut {
+              from {
+                transform: translateX(0);
+                opacity: 1;
+              }
+              to {
+                transform: translateX(100%);
+                opacity: 0;
+              }
+            }
+          `
+          document.head.appendChild(style)
+        }
+      }
+
+      // Initialize on page load
+      document.addEventListener('DOMContentLoaded', initializeArticle)
+    </script>
+    <script src="main.js"></script>
+
+    <!-- UNIFIED FOOTER -->
+    <footer class="simple-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: About -->
+          <div class="footer-col">
+            <a href="index.html" class="logo mb-3 d-inline-block">
+              <i class="fas fa-desktop"></i> PC Builder Pro
+            </a>
+            <p>
+              Premium custom PC building service with expert support and
+              high-quality components.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links-col">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Components</a></li>
+              <li><a href="blogs.html">Blog & Guides</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="terms-and-services.html">Terms & Services</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="404.html">404 Error</a></li>
+            </ul>
+          </div>
+          <!-- Column 3: Contact -->
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>
+              <i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Avenue,
+              Silicon Valley, CA 94025
+            </p>
+            <p><i class="fas fa-phone mr-2"></i> 1-800-PC-BUILD</p>
+            <p><i class="fas fa-envelope mr-2"></i> support@pcbuilderpro.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ASR PC BUILDER PRO. All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        function highlightCurrentPage() {
+          const currentPath = window.location.pathname
+          const navLinks = document.querySelectorAll('.nav-link')
+
+          navLinks.forEach((link) => {
+            link.classList.remove('active')
+          })
+
+          navLinks.forEach((link) => {
+            const linkPath = link.getAttribute('href')
+
+            if (currentPath.endsWith(linkPath)) {
+              link.classList.add('active')
+            }
+
+            if (
+              currentPath.endsWith('/') ||
+              currentPath.endsWith('/index.html')
+            ) {
+              if (linkPath === 'index.html') {
+                link.classList.add('active')
+              }
+            }
+
+            if (
+              linkPath === currentPath ||
+              (currentPath === '' && linkPath === 'index.html') ||
+              (currentPath.includes(linkPath) &&
+                linkPath !== '' &&
+                linkPath !== '#')
+            ) {
+              link.classList.add('active')
+            }
+          })
+        }
+
+        highlightCurrentPage()
+        window.addEventListener('popstate', highlightCurrentPage)
+      })
+    </script>
+    <!-- Theme JavaScript -->
+    <script src="navigation.js"></script>
+    <script src="theme.js"></script>
+  </body>
+</html>

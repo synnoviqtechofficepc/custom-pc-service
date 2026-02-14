@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PC Components - Shop CPUs, GPUs, RAM & More</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="responsive.css" />
+    <!-- Add these CSS files -->
+    <link rel="stylesheet" href="theme-toggle.css" />
+    <link rel="stylesheet" href="theme-override.css" />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Products Page Specific Styles */
+      .products-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: var(--spacing-xl) 0;
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .category-filters {
+        display: flex;
+        gap: var(--spacing-sm);
+        flex-wrap: wrap;
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .category-btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        background: white;
+        border: 2px solid #e2e8f0;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .category-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .advanced-filters {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-lg);
+        margin-bottom: var(--spacing-lg);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .filter-group {
+        margin-bottom: var(--spacing-md);
+      }
+
+      .filter-title {
+        font-weight: 600;
+        margin-bottom: var(--spacing-sm);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .price-range {
+        width: 100%;
+        margin: var(--spacing-md) 0;
+      }
+
+      .price-display {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: var(--secondary);
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .product-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--accent);
+        color: white;
+        padding: 4px 8px;
+        border-radius: var(--radius-sm);
+        font-size: 0.8rem;
+        font-weight: 600;
+        z-index: 1;
+      }
+
+      .product-actions {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .product-card:hover .product-actions {
+        opacity: 1;
+      }
+
+      .action-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: white;
+        border: none;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .action-btn:hover {
+        background: var(--primary);
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .product-specs {
+        font-size: 0.9rem;
+        color: var(--secondary);
+        margin: var(--spacing-sm) 0;
+      }
+
+      .product-price {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .product-old-price {
+        text-decoration: line-through;
+        color: var(--secondary);
+        font-size: 0.9rem;
+        margin-left: var(--spacing-sm);
+      }
+
+      .stock-status {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: var(--radius-sm);
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-top: var(--spacing-sm);
+      }
+
+      .in-stock {
+        background: var(--success-bg);
+        color: var(--success-text);
+      }
+
+      .low-stock {
+        background: var(--warning-bg);
+        color: var(--warning-text);
+      }
+
+      .out-of-stock {
+        background: var(--danger-bg);
+        color: var(--danger-text);
+      }
+
+      .comparison-tool {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: white;
+        box-shadow: var(--shadow-lg);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-md);
+        z-index: 1000;
+        display: none;
+      }
+
+      .comparison-tool.active {
+        display: block;
+      }
+
+      .comparison-items {
+        display: flex;
+        gap: var(--spacing-sm);
+        margin: var(--spacing-md) 0;
+      }
+
+      .comparison-item {
+        width: 60px;
+        height: 60px;
+        background: #f8fafc;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .remove-comparison {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        width: 20px;
+        height: 20px;
+        background: var(--danger);
+        color: white;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        font-size: 0.7rem;
+      }
+
+      .compatibility-checker {
+        background: var(--info-bg);
+        border-left: 4px solid var(--primary);
+        padding: var(--spacing-md);
+        margin: var(--spacing-lg) 0;
+        border-radius: var(--radius-sm);
+      }
+
+      .compatibility-warning {
+        background: var(--warning-bg);
+        border-left: 4px solid var(--warning);
+      }
+
+      .compatibility-error {
+        background: var(--danger-bg);
+        border-left: 4px solid var(--danger);
+      }
+
+      .pagination {
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-xl);
+      }
+
+      .page-btn {
+        width: 40px;
+        height: 40px;
+        border: 2px solid #e2e8f0;
+        background: white;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .page-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- UNIFIED HEADER -->
+    <header class="sticky-header">
+      <nav class="navbar container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-desktop"></i> PC Builder Pro
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item-dropdown">
+            <a href="index.html" class="nav-link">Home <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <a href="index.html" class="dropdown-item"><i class="fas fa-house"></i> Home 1</a>
+              <a href="home-v2.html" class="dropdown-item"><i class="fas fa-bolt"></i> Home 2</a>
+            </div>
+          </li>
+          <li>
+            <a href="products.html" class="nav-link active">Components</a>
+          </li>
+          <li><a href="blogs.html" class="nav-link">Blog & Guides</a></li>
+          <li><a href="aboutus.html" class="nav-link">About Us</a></li>
+          <li class="mobile-only">
+            <a href="#" id="themeToggleMobile" class="nav-link">
+              <i class="fas fa-moon"></i> Theme
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="#" id="rtlToggleMobile" class="nav-link">
+              <i class="fas fa-language"></i> RTL
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="cart.html" class="nav-link">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-user"></i> Dashboard
+            </a>
+          </li>
+        </ul>
+
+        <button class="hamburger" id="hamburger-menu" title="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="header-actions">
+          <div class="cart-icon" onclick="window.location.href = 'cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </div>
+          <button
+            id="themeToggleHeader"
+            class="header-btn"
+            title="Toggle Theme"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="rtlToggleHeader" class="header-btn" title="Toggle RTL">
+            <i class="fas fa-language"></i>
+          </button>
+          <a href="dashboard.html" class="header-btn" title="Dashboard">
+            <i class="fas fa-user"></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Products Header -->
+    <section class="products-header">
+      <div class="container">
+        <h1>PC Components & Hardware</h1>
+
+        <!-- Fixed: Smaller search with adjacent button -->
+        <div class="mt-3" style="max-width: 600px; margin: 0 auto">
+          <div style="display: flex; gap: 8px">
+            <input
+              type="text"
+              placeholder="Search by component name, brand, or model..."
+              class="form-control"
+              style="flex: 1; padding: 0.75rem 1rem"
+              id="mainSearchInput"
+            />
+            <button
+              class="btn btn-primary"
+              style="padding: 0.75rem 1.5rem"
+              id="mainSearchBtn"
+            >
+              <i class="fas fa-search"></i> Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Products Section -->
+    <section class="container">
+      <div class="d-flex" style="gap: var(--spacing-xl)">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar-filters" style="flex: 0 0 250px">
+          <div class="advanced-filters">
+            <h3>Filters</h3>
+
+            <!-- Category Filter -->
+            <div class="filter-group">
+              <div class="filter-title">Category</div>
+              <select class="form-control" id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="cpu">Processors (CPU)</option>
+                <option value="gpu">Graphics Cards (GPU)</option>
+                <option value="ram">Memory (RAM)</option>
+                <option value="storage">Storage</option>
+                <option value="motherboard">Motherboards</option>
+                <option value="psu">Power Supplies</option>
+                <option value="cooling">Cooling</option>
+                <option value="case">Cases</option>
+              </select>
+            </div>
+
+            <!-- Price Range -->
+            <div class="filter-group">
+              <div class="filter-title">
+                Price Range
+                <button class="btn btn-sm btn-outline" onclick="resetPrice()">
+                  Reset
+                </button>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="5000"
+                value="5000"
+                class="price-range"
+                id="priceRange"
+              />
+              <div class="price-display">
+                <span>$0</span>
+                <span id="maxPrice">$5000</span>
+              </div>
+            </div>
+
+            <!-- Brand Filter -->
+            <div class="filter-group">
+              <div class="filter-title">Brand</div>
+              <div class="brand-filters">
+                <label
+                  class="d-flex align-center"
+                  style="
+                    gap: var(--spacing-sm);
+                    margin-bottom: var(--spacing-xs);
+                  "
+                >
+                  <input type="checkbox" name="brand" value="intel" /> Intel
+                </label>
+                <label
+                  class="d-flex align-center"
+                  style="
+                    gap: var(--spacing-sm);
+                    margin-bottom: var(--spacing-xs);
+                  "
+                >
+                  <input type="checkbox" name="brand" value="amd" /> AMD
+                </label>
+                <label
+                  class="d-flex align-center"
+                  style="
+                    gap: var(--spacing-sm);
+                    margin-bottom: var(--spacing-xs);
+                  "
+                >
+                  <input type="checkbox" name="brand" value="nvidia" /> NVIDIA
+                </label>
+                <label
+                  class="d-flex align-center"
+                  style="
+                    gap: var(--spacing-sm);
+                    margin-bottom: var(--spacing-xs);
+                  "
+                >
+                  <input type="checkbox" name="brand" value="corsair" /> Corsair
+                </label>
+                <label
+                  class="d-flex align-center"
+                  style="
+                    gap: var(--spacing-sm);
+                    margin-bottom: var(--spacing-xs);
+                  "
+                >
+                  <input type="checkbox" name="brand" value="asus" /> ASUS
+                </label>
+              </div>
+            </div>
+
+            <!-- Compatibility -->
+            <div class="filter-group">
+              <div class="filter-title">Compatibility</div>
+              <select class="form-control" id="socketFilter">
+                <option value="">CPU Socket</option>
+                <option value="lga1700">LGA 1700</option>
+                <option value="am5">AM5</option>
+                <option value="am4">AM4</option>
+              </select>
+            </div>
+
+            <!-- Stock Status -->
+            <div class="filter-group">
+              <div class="filter-title">Availability</div>
+              <select class="form-control" id="stockFilter">
+                <option value="">All</option>
+                <option value="in-stock">In Stock</option>
+                <option value="pre-order">Pre-order</option>
+                <option value="out-of-stock">Out of Stock</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary w-100 mt-2" onclick="applyFilters()">
+              <i class="fas fa-filter"></i> Apply Filters
+            </button>
+            <button class="btn btn-outline w-100 mt-1" onclick="resetFilters()">
+              <i class="fas fa-redo"></i> Reset All
+            </button>
+          </div>
+
+          <!-- Compatibility Checker -->
+          <div class="compatibility-checker mt-3">
+            <h4><i class="fas fa-check-circle"></i> Compatibility Check</h4>
+            <p class="mt-1">Select components to check compatibility</p>
+            <div id="selectedComponents"></div>
+            <button
+              class="btn btn-primary w-100 mt-2"
+              onclick="checkCompatibility()"
+            >
+              Check Now
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Products Content -->
+        <main class="products-content" style="flex: 1">
+          <!-- Category Quick Filters -->
+          <div class="category-filters">
+            <button class="category-btn active" data-category="all">
+              All Components
+            </button>
+            <button class="category-btn" data-category="cpu">
+              <i class="fas fa-microchip"></i> CPUs
+            </button>
+            <button class="category-btn" data-category="gpu">
+              <i class="fas fa-video"></i> GPUs
+            </button>
+            <button class="category-btn" data-category="ram">
+              <i class="fas fa-memory"></i> RAM
+            </button>
+            <button class="category-btn" data-category="storage">
+              <i class="fas fa-hdd"></i> Storage
+            </button>
+            <button class="category-btn" data-category="motherboard">
+              <i class="fas fa-server"></i> Motherboards
+            </button>
+          </div>
+
+          <!-- Sort Options -->
+          <div class="d-flex justify-between align-center mb-3">
+            <div><span id="productCount">24</span> products found</div>
+            <div>
+              <select class="form-control" id="sortBy" style="width: auto">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name A-Z</option>
+                <option value="rating">Highest Rated</option>
+                <option value="newest">Newest First</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="product-grid" id="productGrid">
+            <!-- Product cards will be generated by JavaScript -->
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <button class="page-btn">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- Comparison Tool (Fixed at bottom right) -->
+    <div class="comparison-tool" id="comparisonTool">
+      <div class="d-flex justify-between align-center">
+        <h4>Compare Products</h4>
+        <button class="btn btn-sm btn-outline" onclick="clearComparison()">
+          Clear All
+        </button>
+      </div>
+      <div class="comparison-items" id="comparisonItems">
+        <!-- Comparison items will be added here -->
+      </div>
+      <button
+        class="btn btn-primary w-100"
+        onclick="openComparison()"
+        id="compareBtn"
+        disabled
+      >
+        Compare (0/4)
+      </button>
+    </div>
+
+    <script>
+      // Sample Product Data
+      const products = [
+        {
+          id: 1,
+          name: 'Intel Core i9-13900K',
+          category: 'cpu',
+          brand: 'intel',
+          price: 589.99,
+          oldPrice: 649.99,
+          specs: '24 Cores, 5.8GHz Turbo',
+          socket: 'lga1700',
+          stock: 'in-stock',
+          rating: 4.8,
+          image: 'cpu-intel-i9.jpg',
+        },
+        {
+          id: 2,
+          name: 'AMD Ryzen 9 7950X',
+          category: 'cpu',
+          brand: 'amd',
+          price: 549.99,
+          oldPrice: 599.99,
+          specs: '16 Cores, 5.7GHz',
+          socket: 'am5',
+          stock: 'in-stock',
+          rating: 4.7,
+          image: 'cpu-amd-ryzen9.jpg',
+        },
+        {
+          id: 3,
+          name: 'NVIDIA RTX 4090',
+          category: 'gpu',
+          brand: 'nvidia',
+          price: 1599.99,
+          oldPrice: 1799.99,
+          specs: '24GB GDDR6X',
+          stock: 'low-stock',
+          rating: 4.9,
+          image: 'gpu-rtx4090.jpg',
+        },
+        {
+          id: 4,
+          name: 'AMD RX 7900 XTX',
+          category: 'gpu',
+          brand: 'amd',
+          price: 999.99,
+          specs: '24GB GDDR6',
+          socket: '',
+          stock: 'in-stock',
+          rating: 4.6,
+          image: 'gpu-rx7900.jpg',
+        },
+        {
+          id: 5,
+          name: 'Corsair Vengeance 32GB DDR5',
+          category: 'ram',
+          brand: 'corsair',
+          price: 129.99,
+          specs: '6000MHz CL36',
+          stock: 'in-stock',
+          rating: 4.5,
+          image: 'ram-corsair.jpg',
+        },
+        {
+          id: 6,
+          name: 'Samsung 980 Pro 2TB',
+          category: 'storage',
+          brand: 'samsung',
+          price: 149.99,
+          oldPrice: 179.99,
+          specs: 'NVMe PCIe 4.0',
+          stock: 'in-stock',
+          rating: 4.8,
+          image: 'ssd-samsung.jpg',
+        },
+        // CPU Products
+        {
+          id: 7,
+          name: 'Intel Core i7-13700K',
+          category: 'cpu',
+          brand: 'intel',
+          price: 389.99,
+          oldPrice: 429.99,
+          specs: '16 Cores, 5.4GHz Turbo',
+          socket: 'lga1700',
+          stock: 'in-stock',
+          rating: 4.7,
+          image: 'cpu-intel-i7.jpg',
+        },
+        {
+          id: 8,
+          name: 'AMD Ryzen 7 7800X3D',
+          category: 'cpu',
+          brand: 'amd',
+          price: 449.99,
+          specs: '8 Cores, 5.0GHz, 3D V-Cache',
+          socket: 'am5',
+          stock: 'in-stock',
+          rating: 4.9,
+          image: 'cpu-amd-7800x3d.jpg',
+        },
+        {
+          id: 9,
+          name: 'Intel Core i5-13600K',
+          category: 'cpu',
+          brand: 'intel',
+          price: 289.99,
+          specs: '14 Cores, 5.1GHz Turbo',
+          socket: 'lga1700',
+          stock: 'in-stock',
+          rating: 4.6,
+          image: 'cpu-intel-i5.jpg',
+        },
+
+        // GPU Products
+        {
+          id: 10,
+          name: 'NVIDIA RTX 4070 Ti',
+          category: 'gpu',
+          brand: 'nvidia',
+          price: 799.99,
+          specs: '12GB GDDR6X',
+          stock: 'in-stock',
+          rating: 4.5,
+          image: 'gpu-rtx4070ti.jpg',
+        },
+        {
+          id: 11,
+          name: 'AMD RX 7800 XT',
+          category: 'gpu',
+          brand: 'amd',
+          price: 499.99,
+          specs: '16GB GDDR6',
+          stock: 'in-stock',
+          rating: 4.4,
+          image: 'gpu-rx7800xt.jpg',
+        },
+        {
+          id: 12,
+          name: 'NVIDIA RTX 4060',
+          category: 'gpu',
+          brand: 'nvidia',
+          price: 299.99,
+          specs: '8GB GDDR6',
+          stock: 'in-stock',
+          rating: 4.2,
+          image: 'gpu-rtx4060.jpg',
+        },
+
+        // RAM Products
+        {
+          id: 13,
+          name: 'G.Skill Trident Z5 32GB DDR5',
+          category: 'ram',
+          brand: 'gskill',
+          price: 119.99,
+          specs: '6000MHz CL30',
+          stock: 'in-stock',
+          rating: 4.6,
+          image: 'ram-gskill.jpg',
+        },
+        {
+          id: 14,
+          name: 'TeamGroup T-Force Delta 32GB DDR5',
+          category: 'ram',
+          brand: 'teamgroup',
+          price: 109.99,
+          specs: '6000MHz CL36, RGB',
+          stock: 'in-stock',
+          rating: 4.4,
+          image: 'ram-teamgroup.jpg',
+        },
+        {
+          id: 15,
+          name: 'Kingston Fury Beast 64GB DDR5',
+          category: 'ram',
+          brand: 'kingston',
+          price: 229.99,
+          specs: '5600MHz CL40',
+          stock: 'in-stock',
+          rating: 4.7,
+          image: 'ram-kingston.jpg',
+        },
+
+        // Motherboard Products
+        {
+          id: 16,
+          name: 'ASUS ROG Strix Z790-E',
+          category: 'motherboard',
+          brand: 'asus',
+          price: 449.99,
+          specs: 'Intel LGA 1700, ATX',
+          socket: 'lga1700',
+          stock: 'in-stock',
+          rating: 4.8,
+          image: 'motherboard-asus-z790.jpg',
+        },
+        {
+          id: 17,
+          name: 'MSI MPG B650 Edge WiFi',
+          category: 'motherboard',
+          brand: 'msi',
+          price: 299.99,
+          specs: 'AMD AM5, ATX',
+          socket: 'am5',
+          stock: 'in-stock',
+          rating: 4.5,
+          image: 'motherboard-msi-b650.jpg',
+        },
+        {
+          id: 18,
+          name: 'Gigabyte B760M DS3H',
+          category: 'motherboard',
+          brand: 'gigabyte',
+          price: 129.99,
+          specs: 'Intel LGA 1700, Micro-ATX',
+          socket: 'lga1700',
+          stock: 'in-stock',
+          rating: 4.3,
+          image: 'motherboard-gigabyte-b760.jpg',
+        },
+
+        // Storage Products
+        {
+          id: 19,
+          name: 'WD Black SN850X 2TB',
+          category: 'storage',
+          brand: 'western-digital',
+          price: 149.99,
+          specs: 'NVMe PCIe 4.0',
+          stock: 'in-stock',
+          rating: 4.7,
+          image: 'ssd-wd-black.jpg',
+        },
+        {
+          id: 20,
+          name: 'Crucial P5 Plus 1TB',
+          category: 'storage',
+          brand: 'crucial',
+          price: 79.99,
+          specs: 'NVMe PCIe 4.0',
+          stock: 'in-stock',
+          rating: 4.5,
+          image: 'ssd-crucial.jpg',
+        },
+        {
+          id: 21,
+          name: 'Seagate FireCuda 530 2TB',
+          category: 'storage',
+          brand: 'seagate',
+          price: 169.99,
+          specs: 'NVMe PCIe 4.0',
+          stock: 'low-stock',
+          rating: 4.8,
+          image: 'ssd-seagate.jpg',
+        },
+
+        // Power Supply Products
+        {
+          id: 22,
+          name: 'Corsair RM850x 850W',
+          category: 'psu',
+          brand: 'corsair',
+          price: 149.99,
+          specs: '80+ Gold, Fully Modular',
+          stock: 'in-stock',
+          rating: 4.7,
+          image: 'psu-corsair.jpg',
+        },
+
+        // Cooling Products
+        {
+          id: 23,
+          name: 'NZXT Kraken 360 RGB',
+          category: 'cooling',
+          brand: 'nzxt',
+          price: 199.99,
+          specs: '360mm AIO Liquid Cooler',
+          stock: 'in-stock',
+          rating: 4.6,
+          image: 'cooling-nzxt.jpg',
+        },
+
+        // Case Products
+        {
+          id: 24,
+          name: 'Lian Li O11 Dynamic EVO',
+          category: 'case',
+          brand: 'lianli',
+          price: 159.99,
+          specs: 'Mid Tower, Tempered Glass',
+          stock: 'in-stock',
+          rating: 4.8,
+          image: 'case-lianli.jpg',
+        },
+      ]
+
+      // Shopping Cart - Load from localStorage if available
+      let cart = JSON.parse(localStorage.getItem('cart')) || []
+      let comparisonItems = []
+      let filteredProducts = [...products] // Store filtered products
+
+      // DOM Elements
+      const productGrid = document.getElementById('productGrid')
+      const comparisonTool = document.getElementById('comparisonTool')
+      const comparisonItemsContainer =
+        document.getElementById('comparisonItems')
+      const compareBtn = document.getElementById('compareBtn')
+
+      // Initialize products
+      function renderProducts(productsToRender = products) {
+        productGrid.innerHTML = ''
+        productsToRender.forEach((product) => {
+          const productCard = createProductCard(product)
+          productGrid.appendChild(productCard)
+        })
+        document.getElementById('productCount').textContent =
+          productsToRender.length
+      }
+
+      // Create product card HTML
+      function createProductCard(product) {
+        const card = document.createElement('div')
+        card.className = 'card product-card'
+        card.setAttribute('data-category', product.category)
+        card.setAttribute('data-product-id', product.id)
+        card.setAttribute('data-price', product.price)
+        card.setAttribute('data-rating', product.rating)
+        card.setAttribute('data-stock', product.stock)
+        card.setAttribute('data-brand', product.brand)
+        card.setAttribute('data-socket', product.socket || '')
+
+        card.innerHTML = `
+          ${product.oldPrice ? '<div class="product-badge">Sale</div>' : ''}
+          <div class="product-actions">
+              <button class="action-btn" onclick="addToWishlist(${product.id})" title="Add to Wishlist">
+                  <i class="far fa-heart"></i>
+              </button>
+              <button class="action-btn" onclick="addToComparison(${product.id})" title="Compare">
+                  <i class="fas fa-balance-scale"></i>
+              </button>
+          </div>
+          
+          
+          
+          <h3 class="mt-2">${product.name}</h3>
+          <div class="product-specs">${product.specs}</div>
+          <div class="d-flex justify-between align-center mt-2">
+              <div>
+                  <span class="product-price">$${product.price.toFixed(2)}</span>
+                  ${product.oldPrice ? `<span class="product-old-price">$${product.oldPrice.toFixed(2)}</span>` : ''}
+              </div>
+              <div class="stock-status ${product.stock}">
+                  ${product.stock === 'in-stock' ? 'In Stock' : product.stock === 'low-stock' ? 'Low Stock' : 'Out of Stock'}
+              </div>
+          </div>
+          <div class="d-flex gap-1 mt-2">
+              <button class="btn btn-primary flex-1 add-to-cart-btn" data-id="${product.id}">
+                  <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
+              <button class="btn btn-outline" onclick="viewDetails(${product.id})" title="Quick View">
+                  <i class="fas fa-eye"></i>
+              </button>
+          </div>
+        `
+        return card
+      }
+
+      // Add to cart function - Fixed
+      function addToCart(productId) {
+        const product = products.find((p) => p.id === productId)
+        if (!product) {
+          console.error('Product not found:', productId)
+          return
+        }
+
+        // Check if product is already in cart
+        const existingItem = cart.find((item) => item.id === productId)
+        if (existingItem) {
+          existingItem.quantity = (existingItem.quantity || 1) + 1
+        } else {
+          cart.push({
+            ...product,
+            quantity: 1,
+            addedAt: new Date().toISOString(),
+          })
+        }
+
+        // Save to localStorage
+        localStorage.setItem('cart', JSON.stringify(cart))
+
+        updateCartCount()
+        showNotification(`${product.name} added to cart!`, 'success')
+      }
+
+      // Add event delegation for add to cart buttons
+      function setupEventDelegation() {
+        document.addEventListener('click', function (e) {
+          // Handle add to cart button clicks
+          if (e.target.closest('.add-to-cart-btn')) {
+            const button = e.target.closest('.add-to-cart-btn')
+            const productId = parseInt(button.getAttribute('data-id'))
+            addToCart(productId)
+            return
+          }
+
+          // Handle add to cart from product actions
+          if (
+            e.target.closest('.btn-primary') &&
+            e.target.closest('.btn-primary').classList.contains('flex-1')
+          ) {
+            const button = e.target.closest('.btn-primary')
+            const productId = parseInt(
+              button.getAttribute('data-id') ||
+                button
+                  .closest('.product-card')
+                  ?.getAttribute('data-product-id'),
+            )
+            if (productId) {
+              addToCart(productId)
+            }
+          }
+        })
+      }
+
+      // Add to comparison
+      function addToComparison(productId) {
+        if (comparisonItems.length >= 4) {
+          showNotification('Maximum 4 products can be compared', 'warning')
+          return
+        }
+
+        if (comparisonItems.includes(productId)) {
+          showNotification('Product already in comparison', 'warning')
+          return
+        }
+
+        const product = products.find((p) => p.id === productId)
+        if (!product) {
+          console.error('Product not found for comparison:', productId)
+          return
+        }
+
+        comparisonItems.push(productId)
+        updateComparisonTool()
+        showNotification('Added to comparison', 'success')
+      }
+
+      // Update comparison tool
+      function updateComparisonTool() {
+        comparisonItemsContainer.innerHTML = ''
+        comparisonItems.forEach((itemId) => {
+          const product = products.find((p) => p.id === itemId)
+          if (!product) return
+
+          const item = document.createElement('div')
+          item.className = 'comparison-item'
+          item.innerHTML = `
+            <img src="https://via.placeholder.com/40/667eea/ffffff?text=${product.name.split(' ')[0]}" 
+                 alt="${product.name}">
+            <button class="remove-comparison" onclick="removeFromComparison(${itemId})">&times;</button>
+          `
+          comparisonItemsContainer.appendChild(item)
+        })
+
+        compareBtn.textContent = `Compare (${comparisonItems.length}/4)`
+        compareBtn.disabled = comparisonItems.length < 2
+
+        // Show/hide comparison tool
+        if (comparisonItems.length > 0) {
+          comparisonTool.classList.add('active')
+        } else {
+          comparisonTool.classList.remove('active')
+        }
+      }
+
+      // Remove from comparison
+      function removeFromComparison(productId) {
+        comparisonItems = comparisonItems.filter((id) => id !== productId)
+        updateComparisonTool()
+      }
+
+      // Clear comparison
+      function clearComparison() {
+        comparisonItems = []
+        updateComparisonTool()
+      }
+
+      // Open comparison view
+      function openComparison() {
+        if (comparisonItems.length < 2) {
+          showNotification('Select at least 2 products to compare', 'warning')
+          return
+        }
+
+        // In a real app, this would open a comparison modal or page
+        alert(`Comparing ${comparisonItems.length} products...`)
+      }
+
+      // Check compatibility
+      function checkCompatibility() {
+        if (comparisonItems.length === 0) {
+          showNotification('Select components first', 'warning')
+          return
+        }
+
+        // Simple compatibility check
+        const selectedProducts = comparisonItems.map((id) =>
+          products.find((p) => p.id === id),
+        )
+
+        const cpus = selectedProducts.filter((p) => p.category === 'cpu')
+        const gpus = selectedProducts.filter((p) => p.category === 'gpu')
+
+        let message = 'Compatibility check: '
+
+        if (cpus.length > 1) {
+          message += 'Only one CPU can be selected. '
+        }
+
+        if (gpus.length > 1) {
+          message += 'Only one GPU can be selected. '
+        }
+
+        if (cpus.length === 1 && gpus.length === 1) {
+          message += 'CPU and GPU are compatible. '
+        }
+
+        showNotification(message, 'info')
+      }
+
+      // Apply filters function (corrected)
+      function applyFilters() {
+        const category = document.getElementById('categoryFilter').value
+        const maxPrice = parseFloat(document.getElementById('priceRange').value)
+        const socket = document.getElementById('socketFilter').value
+        const stock = document.getElementById('stockFilter').value
+
+        // Get selected brands
+        const selectedBrands = []
+        document
+          .querySelectorAll('input[name="brand"]:checked')
+          .forEach((checkbox) => {
+            selectedBrands.push(checkbox.value)
+          })
+
+        // Filter products
+        filteredProducts = products.filter((product) => {
+          // Category filter
+          if (category && product.category !== category) return false
+
+          // Price filter
+          if (product.price > maxPrice) return false
+
+          // Brand filter
+          if (
+            selectedBrands.length > 0 &&
+            !selectedBrands.includes(product.brand)
+          )
+            return false
+
+          // Socket filter
+          if (socket && product.socket !== socket) return false
+
+          // Stock filter
+          if (stock && product.stock !== stock) return false
+
+          return true
+        })
+
+        // Get current sort and apply it
+        const sortBy = document.getElementById('sortBy').value
+        sortProducts(filteredProducts, sortBy)
+
+        // Render filtered products
+        renderProducts(filteredProducts)
+
+        showNotification(
+          `Found ${filteredProducts.length} product(s)`,
+          'success',
+        )
+      }
+
+      // Reset price only
+      function resetPrice() {
+        document.getElementById('priceRange').value = 5000
+        document.getElementById('maxPrice').textContent = '$5000'
+      }
+
+      // Reset all filters
+      function resetFilters() {
+        document.getElementById('categoryFilter').value = ''
+        document.getElementById('priceRange').value = 5000
+        document.getElementById('socketFilter').value = ''
+        document.getElementById('stockFilter').value = ''
+        document.getElementById('maxPrice').textContent = '$5000'
+
+        // Uncheck all brand checkboxes
+        document.querySelectorAll('input[name="brand"]').forEach((checkbox) => {
+          checkbox.checked = false
+        })
+
+        // Reset category buttons
+        document.querySelectorAll('.category-btn').forEach((btn) => {
+          btn.classList.remove('active')
+        })
+        document
+          .querySelector('.category-btn[data-category="all"]')
+          .classList.add('active')
+
+        // Reset search inputs
+        document.getElementById('mainSearchInput').value = ''
+        document.getElementById('searchInput').value = ''
+
+        // Reset sort
+        document.getElementById('sortBy').value = 'featured'
+
+        // Reset filtered products to all products
+        filteredProducts = [...products]
+
+        // Render all products
+        renderProducts(products)
+
+        showNotification('All filters reset', 'info')
+      }
+
+      // Sort products
+      function sortProducts(productsArray, sortBy) {
+        switch (sortBy) {
+          case 'price-low':
+            productsArray.sort((a, b) => a.price - b.price)
+            break
+          case 'price-high':
+            productsArray.sort((a, b) => b.price - a.price)
+            break
+          case 'name':
+            productsArray.sort((a, b) => a.name.localeCompare(b.name))
+            break
+          case 'rating':
+            productsArray.sort((a, b) => b.rating - a.rating)
+            break
+          case 'newest':
+            productsArray.sort((a, b) => b.id - a.id)
+            break
+          case 'featured':
+          default:
+            productsArray.sort((a, b) => a.id - b.id)
+            break
+        }
+        return productsArray
+      }
+
+      // Search functionality
+      function performSearch(searchTerm) {
+        if (!searchTerm.trim()) {
+          // If search is empty, show all products
+          filteredProducts = [...products]
+          renderProducts(filteredProducts)
+          return
+        }
+
+        const searchLower = searchTerm.toLowerCase()
+        filteredProducts = products.filter(
+          (product) =>
+            product.name.toLowerCase().includes(searchLower) ||
+            product.category.toLowerCase().includes(searchLower) ||
+            product.brand.toLowerCase().includes(searchLower) ||
+            (product.specs &&
+              product.specs.toLowerCase().includes(searchLower)),
+        )
+
+        // Apply current sort
+        const sortBy = document.getElementById('sortBy').value
+        sortProducts(filteredProducts, sortBy)
+
+        // Render filtered products
+        renderProducts(filteredProducts)
+
+        // Show notification
+        if (filteredProducts.length === 0) {
+          showNotification('No products found matching your search', 'warning')
+        } else {
+          showNotification(
+            `Found ${filteredProducts.length} product(s)`,
+            'success',
+          )
+        }
+      }
+
+      // Update cart count
+      function updateCartCount() {
+        const cartCount = cart.reduce(
+          (total, item) => total + (item.quantity || 1),
+          0,
+        )
+        document.querySelector('.cart-count').textContent = cartCount
+      }
+
+      // Show notification
+      function showNotification(message, type) {
+        // Remove any existing notifications
+        document
+          .querySelectorAll('.custom-notification')
+          .forEach((n) => n.remove())
+
+        const notification = document.createElement('div')
+        notification.className = `custom-notification notification-${type}`
+        notification.textContent = message
+        notification.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: ${type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : type === 'info' ? '#3b82f6' : '#ef4444'};
+          color: white;
+          padding: 1rem 1.5rem;
+          border-radius: 8px;
+          z-index: 2000;
+          animation: slideIn 0.3s ease;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+          max-width: 300px;
+        `
+
+        document.body.appendChild(notification)
+
+        setTimeout(() => {
+          notification.style.animation = 'slideOut 0.3s ease'
+          setTimeout(() => notification.remove(), 300)
+        }, 3000)
+      }
+
+      // View product details
+      function viewDetails(productId) {
+        const product = products.find((p) => p.id === productId)
+        alert(
+          `Viewing details for: ${product.name}\nPrice: $${product.price}\nSpecs: ${product.specs}`,
+        )
+      }
+
+      // Add to wishlist
+      function addToWishlist(productId) {
+        const product = products.find((p) => p.id === productId)
+        showNotification(`${product.name} added to wishlist!`, 'success')
+      }
+
+      // Add CSS animation
+      const style = document.createElement('style')
+      style.textContent = `
+        @keyframes slideIn {
+          from { transform: translateX(100%); opacity: 0; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+          from { transform: translateX(0); opacity: 1; }
+          to { transform: translateX(100%); opacity: 0; }
+        }
+      `
+      document.head.appendChild(style)
+
+      // Initialize
+      document.addEventListener('DOMContentLoaded', () => {
+        renderProducts()
+        updateCartCount()
+        setupEventDelegation()
+
+        // Price range update
+        document
+          .getElementById('priceRange')
+          .addEventListener('input', function () {
+            document.getElementById('maxPrice').textContent = `$${this.value}`
+          })
+
+        // Category filter buttons
+        document.querySelectorAll('.category-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            document
+              .querySelectorAll('.category-btn')
+              .forEach((b) => b.classList.remove('active'))
+            this.classList.add('active')
+
+            const selectedCategory = this.dataset.category
+            let filteredProducts
+
+            if (selectedCategory === 'all') {
+              // Show all products
+              filteredProducts = [...products]
+            } else {
+              // Filter by category
+              filteredProducts = products.filter(
+                (product) => product.category === selectedCategory,
+              )
+            }
+
+            // Get current sort option
+            const sortBy = document.getElementById('sortBy').value
+
+            // Sort the filtered products
+            sortProducts(filteredProducts, sortBy)
+
+            // Render filtered and sorted products
+            renderProducts(filteredProducts)
+          })
+        })
+
+        // Sort products
+        document
+          .getElementById('sortBy')
+          .addEventListener('change', function () {
+            const sortBy = this.value
+            sortProducts(filteredProducts, sortBy)
+            renderProducts(filteredProducts)
+            showNotification(
+              `Sorted by: ${this.options[this.selectedIndex].text}`,
+              'info',
+            )
+          })
+
+        // Search functionality
+        const headerSearchInput = document.getElementById('searchInput')
+        const headerSearchBtn = document.getElementById('headerSearchBtn')
+        const mainSearchInput = document.getElementById('mainSearchInput')
+        const mainSearchBtn = document.getElementById('mainSearchBtn')
+
+        // Header search
+        if (headerSearchBtn && headerSearchInput) {
+            headerSearchBtn.addEventListener('click', () => {
+              performSearch(headerSearchInput.value)
+            })
+
+            headerSearchInput.addEventListener('keypress', (e) => {
+              if (e.key === 'Enter') {
+                performSearch(headerSearchInput.value)
+              }
+            })
+        }
+
+        // Main search
+        if (mainSearchBtn && mainSearchInput) {
+            mainSearchBtn.addEventListener('click', () => {
+              performSearch(mainSearchInput.value)
+            })
+
+            mainSearchInput.addEventListener('keypress', (e) => {
+              if (e.key === 'Enter') {
+                performSearch(mainSearchInput.value)
+              }
+            })
+        }
+      })
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Products page initialization
+        console.log('Products page loaded')
+      })
+    </script>
+    <!-- UNIFIED FOOTER -->
+    <footer class="simple-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: About -->
+          <div class="footer-col">
+            <a href="index.html" class="logo mb-3 d-inline-block">
+              <i class="fas fa-desktop"></i> PC Builder Pro
+            </a>
+            <p>
+              Premium custom PC building service with expert support and
+              high-quality components.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links-col">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Components</a></li>
+              <li><a href="blogs.html">Blog & Guides</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="terms-and-services.html">Terms & Services</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="404.html">404 Error</a></li>
+            </ul>
+          </div>
+          <!-- Column 3: Contact -->
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>
+              <i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Avenue,
+              Silicon Valley, CA 94025
+            </p>
+            <p><i class="fas fa-phone mr-2"></i> 1-800-PC-BUILD</p>
+            <p><i class="fas fa-envelope mr-2"></i> support@pcbuilderpro.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ASR PC BUILDER PRO. All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        function highlightCurrentPage() {
+          const currentPath = window.location.pathname
+          const navLinks = document.querySelectorAll('.nav-link')
+
+          // First, remove all active classes
+          navLinks.forEach((link) => {
+            link.classList.remove('active')
+          })
+
+          // Check each link against current URL
+          navLinks.forEach((link) => {
+            const linkPath = link.getAttribute('href')
+
+            // If the link's href matches the current page
+            if (currentPath.endsWith(linkPath)) {
+              link.classList.add('active')
+            }
+
+            // Special handling for home page
+            if (
+              currentPath.endsWith('/') ||
+              currentPath.endsWith('/index.html')
+            ) {
+              if (linkPath === 'index.html') {
+                link.classList.add('active')
+              }
+            }
+
+            // Handle relative paths
+            if (
+              linkPath === currentPath ||
+              (currentPath === '' && linkPath === 'index.html') ||
+              (currentPath.includes(linkPath) &&
+                linkPath !== '' &&
+                linkPath !== '#')
+            ) {
+              link.classList.add('active')
+            }
+          })
+        }
+
+        // Run the function
+        highlightCurrentPage()
+
+        // Optional: Re-run if using client-side routing
+        window.addEventListener('popstate', highlightCurrentPage)
+      })
+    </script>
+    <!-- Theme Toggle Button -->
+
+    <!-- Theme JavaScript -->
+    <script src="navigation.js"></script>
+    <script src="theme.js"></script>
+  </body>
+</html>

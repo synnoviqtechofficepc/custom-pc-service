@@ -1,0 +1,593 @@
+/* Light Theme - Explicit Defaults */
+[data-theme='light'] {
+    --bg-surface: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+}
+
+/* Light theme navbar visibility fixes */
+[data-theme='light'] .nav-link {
+    color: #1e293b;
+}
+
+[data-theme='light'] .nav-link:hover,
+[data-theme='light'] .nav-link.active {
+    color: var(--primary);
+}
+
+[data-theme='light'] .logo {
+    color: var(--primary);
+}
+
+[data-theme='light'] .dropdown-item {
+    color: #1e293b;
+}
+
+[data-theme='light'] .header-btn {
+    color: #1e293b;
+}
+
+[data-theme='light'] .cart-icon {
+    color: #1e293b;
+}
+
+[data-theme='light'] .hamburger {
+    color: #1e293b;
+}
+
+[data-theme='light'] .sticky-header {
+    background: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark Theme Variables */
+/* These will override the root variables when [data-theme='dark'] is present */
+[data-theme='dark'] {
+    --primary: #3b82f6;       /* Slightly lighter blue for dark mode */
+    --primary-dark: #60a5fa;  /* Even lighter for hover */
+    --secondary: #94a3b8;
+    --accent: #fbbf24;
+    
+    --dark: #f8fafc;          /* Invert dark to light text */
+    --light: #0f172a;         /* Invert light to dark bg */
+    
+    /* Custom Surface Colors */
+    --bg-surface: #1e293b;    /* Cards, Headers */
+    --bg-body: #0f172a;       /* Main Background */
+    --border-color: #334155;
+    
+    /* Text Colors */
+    --text-main: #f1f5f9;
+    --text-muted: #cbd5e1;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+    /* Theme-aware Backgrounds (Dark Mode) */
+    --bg-light: #1e293b;   /* Match bg-surface or slightly different */
+    --bg-subtle: #334155;  /* Slightly lighter for hover/active */
+
+    /* Status Dark mode overrides */
+    --success-bg: rgba(16, 185, 129, 0.2);
+    --success-text: #34d399;
+    --warning-bg: rgba(245, 158, 11, 0.2);
+    --warning-text: #fbbf24;
+    --danger-bg: rgba(239, 68, 68, 0.2);
+    --danger-text: #f87171;
+    --info-bg: rgba(59, 130, 246, 0.2);
+    --info-text: #60a5fa;
+}
+
+/* Fix Compatibility Checker Visibility */
+[data-theme='dark'] .compatibility-checker {
+    background-color: rgba(59, 130, 246, 0.1); 
+    border-left-color: var(--primary);
+    color: var(--text-main);
+}
+
+/* Apply Dark Backgrounds */
+[data-theme='dark'] body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .sticky-header,
+[data-theme='dark'] .card,
+[data-theme='dark'] .product-card,
+[data-theme='dark'] .mega-menu,
+[data-theme='dark'] .service-card,
+[data-theme='dark'] .build-card,
+[data-theme='dark'] .legal-content {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+[data-theme='dark'] .footer {
+    background-color: #020617; /* Very dark for footer */
+    border-top: 1px solid var(--border-color);
+}
+
+[data-theme='dark'] .simple-footer {
+    background-color: #020617;
+    border-top-color: var(--border-color);
+}
+
+[data-theme='dark'] .nav-link {
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .nav-link:hover,
+[data-theme='dark'] .nav-link.active {
+    color: var(--primary);
+}
+
+[data-theme='dark'] .logo {
+    color: var(--primary);
+}
+
+[data-theme='dark'] .form-control {
+    background-color: var(--bg-body);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .form-control:focus {
+    border-color: var(--primary);
+}
+
+/* Specific overrides for sections with specific backgrounds */
+[data-theme='dark'] .service-card h3,
+[data-theme='dark'] .build-header h3,
+[data-theme='dark'] h1, 
+[data-theme='dark'] h2, 
+[data-theme='dark'] h3, 
+[data-theme='dark'] h4, 
+[data-theme='dark'] h5, 
+[data-theme='dark'] h6 {
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .service-card p,
+[data-theme='dark'] .build-specs li,
+[data-theme='dark'] p {
+    color: var(--text-muted);
+}
+
+[data-theme='dark'] .build-price {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme='dark'] .section-subtitle {
+    color: var(--text-muted);
+}
+
+/* Fix for stat items in Hero if needed (usually Hero is always dark, but check) */
+/* Hero section usually keeps its gradient, so white text is fine. */
+
+/* Products Page Overrides */
+[data-theme='dark'] .category-btn {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+[data-theme='dark'] .category-btn.active {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+[data-theme='dark'] .advanced-filters {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .filter-title {
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .product-specs,
+[data-theme='dark'] .product-old-price,
+[data-theme='dark'] .price-display {
+    color: var(--text-muted);
+}
+
+/* Blog Page Overrides */
+[data-theme='dark'] .article-content h1,
+[data-theme='dark'] .article-content h2,
+[data-theme='dark'] .article-content h3,
+[data-theme='dark'] .article-content h4,
+[data-theme='dark'] .article-content h5,
+[data-theme='dark'] .article-content h6 {
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .article-content p,
+[data-theme='dark'] .article-content li {
+    color: var(--text-muted);
+}
+
+[data-theme='dark'] .comment,
+[data-theme='dark'] .comment-form {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .action-btn {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+[data-theme='dark'] .action-btn:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* About Us Page Overrides */
+[data-theme='dark'] .contact-card {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .quality-badge {
+    border-color: var(--border-color);
+}
+
+[data-theme='dark'] .team-avatar,
+[data-theme='dark'] .map-container {
+    background-color: var(--bg-surface);
+    color: var(--primary);
+}
+
+/* Home Page Overrides */
+[data-theme='dark'] .featured-builds {
+    background-color: var(--bg-body);
+}
+
+[data-theme='dark'] .section-title {
+    color: var(--text-main);
+}
+
+/* Cart Page Overrides */
+[data-theme='dark'] .cart-items,
+[data-theme='dark'] .cart-summary {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme='dark'] .cart-item {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme='dark'] .quantity-btn {
+    background-color: var(--bg-body);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .quantity-input {
+    background-color: var(--bg-body);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .cart-item-image {
+    background-color: var(--bg-body);
+}
+
+[data-theme='dark'] .shipping-option,
+[data-theme='dark'] .assembly-option {
+    border-color: var(--border-color);
+    background-color: var(--bg-body);
+}
+
+[data-theme='dark'] .shipping-option.selected,
+[data-theme='dark'] .assembly-option.selected {
+    border-color: var(--primary);
+    background-color: rgba(59, 130, 246, 0.1); /* Low opacity primary */
+}
+
+[data-theme='dark'] .empty-cart {
+    color: var(--text-main);
+}
+
+/* Review Page Overrides */
+[data-theme='dark'] .order-summary-card {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme='dark'] .review-item {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme='dark'] .address-card,
+[data-theme='dark'] .payment-method-card {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+/* Payment Page Overrides */
+[data-theme='dark'] .payment-method-option {
+    border-color: var(--border-color);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .payment-method-option:hover {
+    border-color: var(--primary);
+}
+
+[data-theme='dark'] .payment-method-option.selected {
+    border-color: var(--primary);
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+[data-theme='dark'] .payment-details {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme='dark'] .order-summary-compact {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme='dark'] hr {
+    border-color: var(--border-color);
+}
+
+/* Compatibility Status Overrides */
+[data-theme='dark'] .compatibility-ok {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+    border-left-color: #10b981;
+}
+
+[data-theme='dark'] .compatibility-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+    border-left-color: #f59e0b;
+}
+
+[data-theme='dark'] .compatibility-error {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    border-left-color: #ef4444;
+}
+
+/* Comparison Tool Dark Theme Overrides */
+[data-theme='dark'] .comparison-tool {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme='dark'] .comparison-item {
+    background-color: var(--bg-body);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme='dark'] .comparison-tool h4 {
+    color: var(--text-main);
+}
+
+/* RTL Support fixes */
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="rtl"] .nav-menu {
+    padding-right: 0;
+}
+
+[dir="rtl"] .footer-links {
+    flex-direction: row-reverse;
+}
+
+[data-theme='dark'] .dashboard-sidebar {
+    background-color: #020617; /* Very dark for sidebar */
+}
+
+/* Login & Register Page Specific Overrides */
+[data-theme='dark'] .auth-container {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme='dark'] .auth-header {
+    background-color: #020617;
+}
+
+[data-theme='dark'] .social-btn {
+    background-color: var(--bg-body);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .social-btn:hover {
+    border-color: var(--primary);
+    background-color: var(--bg-surface);
+}
+
+[data-theme='dark'] .login-footer {
+    background-color: #020617;
+    border-top-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+[data-theme='dark'] .divider {
+    color: var(--text-muted);
+}
+
+[data-theme='dark'] .divider::before,
+[data-theme='dark'] .divider::after {
+    background-color: var(--border-color);
+}
+
+[data-theme='dark'] .auth-content p,
+[data-theme='dark'] .create-account p {
+    color: var(--text-muted);
+}
+
+[data-theme='dark'] .form-label {
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .remember-me label {
+    color: var(--text-muted);
+}
+
+[data-theme='dark'] .btn-home {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+/* Home V2 Specific Dark Theme Overrides */
+[data-theme='dark'] {
+    --v2-text-main: #f1f5f9;
+    --v2-text-muted: #cbd5e1;
+    --v2-bg-soft: #0f172a;
+}
+
+[data-theme='dark'] .hero-v2 {
+    background: radial-gradient(circle at top right, #1e1b4b 0%, #020617 100%);
+    color: var(--v2-text-main);
+}
+
+[data-theme='dark'] .hero-title {
+    background: linear-gradient(135deg, #ffffff 0%, #6366f1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+[data-theme='dark'] .v2-services,
+[data-theme='dark'] .elite-builds {
+    background: var(--bg-body);
+}
+
+[data-theme='dark'] .section-title {
+    color: var(--v2-text-main);
+}
+
+[data-theme='dark'] .v2-service-card,
+[data-theme='dark'] .elite-build-card {
+    background-color: var(--bg-surface);
+    border-color: var(--border-color);
+}
+
+[data-theme='dark'] .v2-icon-box {
+    background: rgba(99, 102, 241, 0.2);
+}
+
+[data-theme='dark'] .elite-build-img {
+    background-color: var(--bg-body);
+}
+
+[data-theme='dark'] .v2-price {
+    color: var(--primary) !important;
+}
+
+.badge-success-subtle {
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+.badge-warning-subtle {
+    background-color: rgba(245, 158, 11, 0.1);
+}
+
+[data-theme='dark'] .badge-success-subtle {
+    background-color: rgba(16, 185, 129, 0.2);
+}
+
+[data-theme='dark'] .badge-warning-subtle {
+    background-color: rgba(245, 158, 11, 0.2);
+}
+
+/* Dashboard Specific Dark Theme Overrides */
+[data-theme='dark'] .timeline::after {
+    background: var(--border-color);
+}
+
+[data-theme='dark'] .timeline-content {
+    background: var(--bg-surface);
+    border-color: var(--border-color);
+}
+
+[data-theme='dark'] .order-progress {
+    background: var(--bg-body);
+}
+
+[data-theme='dark'] .step {
+    background: var(--bg-surface);
+    color: var(--text-muted);
+}
+
+[data-theme='dark'] .step.completed {
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+[data-theme='dark'] .step.active {
+    background: rgba(59, 130, 246, 0.2);
+    color: var(--primary);
+}
+
+[data-theme='dark'] .settings-tab {
+    background: transparent;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+}
+
+[data-theme='dark'] .settings-tab:hover {
+    color: var(--text-main);
+}
+
+[data-theme='dark'] .settings-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+[data-theme='dark'] .category-card {
+    background: var(--bg-surface);
+    border-color: var(--border-color);
+}
+
+[data-theme='dark'] .category-card.active {
+    border-color: var(--primary);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+[data-theme='dark'] .component-item {
+    background: var(--bg-surface);
+    border-color: var(--border-color);
+}
+
+[data-theme='dark'] .selected-components {
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme='dark'] .text-secondary {
+    color: var(--text-muted) !important;
+}

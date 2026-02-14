@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - PC Builder Pro</title>
+    <link rel="stylesheet" href="stylelo.css" />
+
+    <link rel="stylesheet" href="style.css" />
+    <!-- Add these CSS files -->
+    <link rel="stylesheet" href="theme-toggle.css" />
+    <link rel="stylesheet" href="theme-override.css" />
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="responsive.css" />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Cart Page Specific Styles */
+      .cart-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: var(--spacing-xl) 0;
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .cart-container {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-xl);
+      }
+
+      @media (max-width: 768px) {
+        .cart-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .cart-items {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-md);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .cart-item {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: var(--spacing-lg);
+        padding: var(--spacing-lg) 0;
+        border-bottom: 1px solid #e2e8f0;
+        align-items: center;
+      }
+
+      @media (max-width: 600px) {
+        .cart-item {
+          grid-template-columns: 1fr;
+          gap: var(--spacing-sm);
+        }
+        
+        .quantity-controls {
+          justify-content: flex-start;
+          margin-top: var(--spacing-sm);
+        }
+
+        .cart-item-price {
+            margin-top: var(--spacing-sm);
+        }
+        
+        .cart-item-remove {
+            margin-top: var(--spacing-sm);
+            padding-left: 0;
+            display: block;
+        }
+      }
+
+      .cart-item:last-child {
+        border-bottom: none;
+      }
+
+      .cart-item-image {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        background: #f8fafc;
+        border-radius: var(--radius-md);
+        padding: var(--spacing-sm);
+      }
+
+      .cart-item-details h4 {
+        margin-bottom: var(--spacing-xs);
+      }
+
+      .cart-item-specs {
+        font-size: 0.9rem;
+        color: var(--secondary);
+      }
+
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+      }
+
+      .quantity-btn {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #cbd5e1;
+        background: white;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .quantity-input {
+        width: 50px;
+        text-align: center;
+        border: 1px solid #cbd5e1;
+        border-radius: var(--radius-sm);
+        padding: 0.25rem;
+      }
+
+      .cart-item-price {
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--primary);
+      }
+
+      .cart-item-remove {
+        color: var(--danger);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: var(--spacing-xs);
+      }
+
+      .cart-summary {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-md);
+        box-shadow: var(--shadow-sm);
+        position: sticky;
+        top: 100px;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: var(--spacing-md);
+        padding-bottom: var(--spacing-md);
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .summary-total {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .discount-code {
+        display: flex;
+        gap: var(--spacing-sm);
+        margin: var(--spacing-lg) 0;
+      }
+
+      .discount-input {
+        flex: 1;
+      }
+
+      .shipping-options {
+        margin: var(--spacing-lg) 0;
+      }
+
+      .shipping-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--spacing-md);
+        border: 2px solid #e2e8f0;
+        border-radius: var(--radius-md);
+        margin-bottom: var(--spacing-sm);
+        cursor: pointer;
+      }
+
+      .shipping-option.selected {
+        border-color: var(--primary);
+        background: #f0f9ff;
+      }
+
+      .assembly-options {
+        margin: var(--spacing-lg) 0;
+      }
+
+      .assembly-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--spacing-md);
+        border: 2px solid #e2e8f0;
+        border-radius: var(--radius-md);
+        margin-bottom: var(--spacing-sm);
+        cursor: pointer;
+      }
+
+      .assembly-option.selected {
+        border-color: var(--primary);
+        background: #f0f9ff;
+      }
+
+      .empty-cart {
+        text-align: center;
+        padding: var(--spacing-xl) 0;
+      }
+
+      .empty-cart-icon {
+        font-size: 4rem;
+        color: #cbd5e1;
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .compatibility-status {
+        padding: var(--spacing-md);
+        border-radius: var(--radius-md);
+        margin: var(--spacing-lg) 0;
+      }
+
+      .compatibility-ok {
+        background: #d1fae5;
+        color: #065f46;
+        border-left: 4px solid #10b981;
+      }
+
+      .compatibility-warning {
+        background: #fef3c7;
+        color: #92400e;
+        border-left: 4px solid #f59e0b;
+      }
+
+      .compatibility-error {
+        background: #fee2e2;
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+      }
+
+      .power-draw {
+        font-size: 0.9rem;
+        color: var(--secondary);
+        margin-top: var(--spacing-sm);
+      }
+
+      /* Card Styles */
+      .card {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-lg);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: var(--spacing-md);
+      }
+
+      /* Grid Utilities */
+      .grid {
+        display: grid;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gap-3 {
+        gap: var(--spacing-lg);
+      }
+
+      /* Flex Utilities */
+      .d-flex {
+        display: flex;
+      }
+
+      .justify-between {
+        justify-content: space-between;
+      }
+
+      .justify-center {
+        justify-content: center;
+      }
+
+      .align-center {
+        align-items: center;
+      }
+
+      /* Margin Utilities */
+      .mt-1 {
+        margin-top: var(--spacing-xs);
+      }
+      .mt-2 {
+        margin-top: var(--spacing-sm);
+      }
+      .mt-3 {
+        margin-top: var(--spacing-md);
+      }
+      .mt-4 {
+        margin-top: var(--spacing-lg);
+      }
+      .mt-5 {
+        margin-top: var(--spacing-xl);
+      }
+
+      .mb-1 {
+        margin-bottom: var(--spacing-xs);
+      }
+      .mb-2 {
+        margin-bottom: var(--spacing-sm);
+      }
+      .mb-3 {
+        margin-bottom: var(--spacing-md);
+      }
+      .mb-4 {
+        margin-bottom: var(--spacing-lg);
+      }
+      .mb-5 {
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .ml-1 {
+        margin-left: var(--spacing-xs);
+      }
+      .ml-2 {
+        margin-left: var(--spacing-sm);
+      }
+      .ml-3 {
+        margin-left: var(--spacing-md);
+      }
+      .ml-4 {
+        margin-left: var(--spacing-lg);
+      }
+      .ml-5 {
+        margin-left: var(--spacing-xl);
+      }
+
+      /* Text Utilities */
+      .text-center {
+        text-align: center;
+      }
+      .text-right {
+        text-align: right;
+      }
+      .text-secondary {
+        color: var(--secondary);
+      }
+      .text-primary {
+        color: var(--primary);
+      }
+      .text-success {
+        color: #10b981;
+      }
+      .text-warning {
+        color: #f59e0b;
+      }
+      .text-danger {
+        color: #ef4444;
+      }
+
+      /* Width Utilities */
+      .w-100 {
+        width: 100%;
+      }
+
+      /* Trust Badges */
+      .trust-badges {
+        display: flex;
+        justify-content: space-around;
+        padding: var(--spacing-md);
+      }
+
+      .trust-badge {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-xs);
+      }
+
+      /* Form Styles */
+      .form-control {
+        width: 100%;
+        padding: var(--spacing-sm);
+        border: 1px solid #cbd5e1;
+        border-radius: var(--radius-sm);
+        font-size: 1rem;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: var(--spacing-xs);
+        font-weight: 500;
+      }
+
+      .form-group {
+        margin-bottom: var(--spacing-md);
+      }
+
+      /* Button Styles */
+      .btn {
+        padding: var(--spacing-sm) var(--spacing-lg);
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: 1rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-sm);
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+      }
+
+      .btn-outline {
+        background: white;
+        border: 1px solid #cbd5e1;
+        color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        background: #f8fafc;
+        border-color: var(--primary);
+      }
+
+      /* Checkbox */
+      .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- UNIFIED HEADER -->
+    <header class="sticky-header">
+      <nav class="navbar container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-desktop"></i> PC Builder Pro
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item-dropdown">
+            <a href="index.html" class="nav-link">Home <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <a href="index.html" class="dropdown-item"><i class="fas fa-house"></i> Home 1</a>
+              <a href="home-v2.html" class="dropdown-item"><i class="fas fa-bolt"></i> Home 2</a>
+            </div>
+          </li>
+          <li>
+            <a href="products.html" class="nav-link active">Components</a>
+          </li>
+          <li><a href="blogs.html" class="nav-link">Blog & Guides</a></li>
+          <li><a href="aboutus.html" class="nav-link">About Us</a></li>
+          <li class="mobile-only">
+            <a href="#" id="themeToggleMobile" class="nav-link">
+              <i class="fas fa-moon"></i> Theme
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="#" id="rtlToggleMobile" class="nav-link">
+              <i class="fas fa-language"></i> RTL
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="cart.html" class="nav-link">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-user"></i> Dashboard
+            </a>
+          </li>
+        </ul>
+
+        <button class="hamburger" id="hamburger-menu" title="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="header-actions">
+          <div class="cart-icon" onclick="window.location.href = 'cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </div>
+          <button
+            id="themeToggleHeader"
+            class="header-btn"
+            title="Toggle Theme"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="rtlToggleHeader" class="header-btn" title="Toggle RTL">
+            <i class="fas fa-language"></i>
+          </button>
+          <a href="dashboard.html" class="header-btn" title="Dashboard">
+            <i class="fas fa-user"></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Cart Header -->
+    <section class="cart-header">
+      <div class="container">
+        <h1>Shopping Cart</h1>
+        <p class="mt-2">Review your items and proceed to checkout</p>
+      </div>
+    </section>
+
+    <!-- Checkout Stepper -->
+    <div class="container mt-4">
+      <div class="checkout-stepper">
+        <div class="step active">
+          <div class="step-icon">1</div>
+          <div class="step-label">Cart</div>
+        </div>
+        <div class="step">
+          <div class="step-icon">2</div>
+          <div class="step-label">Review</div>
+        </div>
+        <div class="step">
+          <div class="step-icon">3</div>
+          <div class="step-label">Payment</div>
+        </div>
+        <div class="step">
+          <div class="step-icon">4</div>
+          <div class="step-label">Success</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Cart Content -->
+    <section class="container">
+      <!-- Cart Empty State -->
+      <div class="empty-cart" id="emptyCart" style="display: none">
+        <div class="empty-cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h2>Your cart is empty</h2>
+        <p class="mt-2">Add some components to start building your dream PC!</p>
+        <a href="products.html" class="btn btn-primary mt-3">
+          <i class="fas fa-shopping-bag"></i> Shop Components
+        </a>
+      </div>
+
+      <!-- Cart with Items -->
+      <div id="cartWithItems">
+        <div class="cart-container">
+          <!-- Left Column: Cart Items -->
+          <div class="cart-column">
+            <div class="cart-items">
+              <div class="d-flex justify-between align-center mb-3">
+                <h2>Your Cart (<span id="cartItemCount">0</span> items)</h2>
+                <button class="btn btn-outline" onclick="clearCart()">
+                  <i class="fas fa-trash"></i> Clear Cart
+                </button>
+              </div>
+
+              <!-- Cart Items List -->
+              <div id="cartItemsList">
+                <!-- Cart items will be loaded dynamically -->
+              </div>
+
+              <!-- Continue Shopping -->
+              <div class="mt-4">
+                <a href="products.html" class="btn btn-outline">
+                  <i class="fas fa-arrow-left"></i> Continue Shopping
+                </a>
+              </div>
+            </div>
+
+            <!-- Build Summary & Compatibility -->
+            <div class="card mt-3">
+              <h3>Build Summary</h3>
+              <div
+                id="compatibilityStatus"
+                class="compatibility-status compatibility-ok"
+              >
+                <h4>
+                  <i class="fas fa-check-circle"></i> All Components Compatible
+                </h4>
+                <p>Your selected components work well together</p>
+              </div>
+              <div class="power-draw">
+                <p>
+                  Estimated Power Draw:
+                  <strong id="estimatedPowerDraw">0W</strong>
+                </p>
+                <p>Recommended PSU: <strong id="recommendedPSU">0W</strong></p>
+              </div>
+            </div>
+
+            <!-- Need Help Section (New Component for bottom left) -->
+            <div class="card mt-3">
+              <div class="d-flex align-center gap-3">
+                <i class="fas fa-headset fa-3x text-primary"></i>
+                <div>
+                  <h3 class="mb-1">Need Help with your Build?</h3>
+                  <p class="text-secondary mb-3">
+                    Our expert builders are ready to assist you with component
+                    choices and compatibility questions.
+                  </p>
+                  <div class="d-flex gap-3">
+                    <button class="btn btn-primary btn-sm">
+                      <i class="fas fa-comments"></i> Live Chat
+                    </button>
+                    <a href="blogs.html" class="btn btn-outline btn-sm">
+                      <i class="fas fa-book-open"></i> Building Guide
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-3 p-2 bg-light rounded text-center">
+                <p class="small text-secondary m-0">
+                  Support Hours: Mon-Fri, 9AM - 6PM EST | call:
+                  <strong>1-800-PC-BUILD</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- Payment Methods Section -->
+            <div class="card mt-3">
+              <h3 class="mb-3">We Accept</h3>
+              <div class="d-flex gap-3 flex-wrap justify-center mb-4">
+                <i class="fab fa-cc-visa fa-2x text-primary"></i>
+                <i class="fab fa-cc-mastercard fa-2x text-danger"></i>
+                <i class="fab fa-cc-amex fa-2x text-info"></i>
+                <i class="fab fa-cc-paypal fa-2x text-primary"></i>
+                <i class="fab fa-cc-discover fa-2x text-warning"></i>
+              </div>
+              <div class="d-flex align-center gap-2 justify-center bg-light p-2 rounded">
+                <i class="fas fa-lock text-success"></i>
+                <span class="small text-secondary">100% Secure Checkout</span>
+              </div>
+            </div>
+
+
+          </div>
+
+          <!-- Right Column: Order Summary & Checkout -->
+          <div class="cart-column">
+            <div class="cart-summary">
+              <h2>Order Summary</h2>
+
+              <!-- Summary Items -->
+              <div class="summary-items mt-3">
+                <div class="summary-item">
+                  <span>Subtotal</span>
+                  <span id="summarySubtotal">$0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>Shipping</span>
+                  <span id="summaryShipping">$0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>Assembly</span>
+                  <span id="summaryAssembly">$0.00</span>
+                </div>
+                <div class="summary-item">
+                  <span>Tax</span>
+                  <span id="summaryTax">$0.00</span>
+                </div>
+                <div class="summary-item summary-total">
+                  <span>Total</span>
+                  <span id="summaryTotal">$0.00</span>
+                </div>
+              </div>
+
+              <!-- Discount Code -->
+              <div class="discount-code">
+                <input
+                  type="text"
+                  class="form-control discount-input"
+                  placeholder="Discount code"
+                  id="discountCode"
+                />
+                <button class="btn btn-outline" onclick="applyDiscount()">
+                  Apply
+                </button>
+              </div>
+
+              <!-- Shipping Options -->
+              <div class="shipping-options">
+                <h4>Shipping Method</h4>
+                <div
+                  class="shipping-option selected"
+                  onclick="selectShipping(1)"
+                  data-price="49.99"
+                >
+                  <div>
+                    <h5>Express Shipping</h5>
+                    <p class="text-secondary">2-3 business days</p>
+                  </div>
+                  <div class="shipping-price">$49.99</div>
+                </div>
+                <div
+                  class="shipping-option"
+                  onclick="selectShipping(2)"
+                  data-price="24.99"
+                >
+                  <div>
+                    <h5>Standard Shipping</h5>
+                    <p class="text-secondary">5-7 business days</p>
+                  </div>
+                  <div class="shipping-price">$24.99</div>
+                </div>
+                <div
+                  class="shipping-option"
+                  onclick="selectShipping(3)"
+                  data-price="0.00"
+                >
+                  <div>
+                    <h5>Free Shipping</h5>
+                    <p class="text-secondary">7-10 business days</p>
+                  </div>
+                  <div class="shipping-price">$0.00</div>
+                </div>
+              </div>
+
+              <!-- Assembly Options -->
+              <div class="assembly-options">
+                <h4>Assembly Service</h4>
+                <div
+                  class="assembly-option selected"
+                  onclick="selectAssembly(1)"
+                  data-price="99.99"
+                >
+                  <div>
+                    <h5>Premium Assembly</h5>
+                    <p class="text-secondary">
+                      Professional build with cable management
+                    </p>
+                  </div>
+                  <div class="assembly-price">$99.99</div>
+                </div>
+                <div
+                  class="assembly-option"
+                  onclick="selectAssembly(2)"
+                  data-price="49.99"
+                >
+                  <div>
+                    <h5>Standard Assembly</h5>
+                    <p class="text-secondary">Basic assembly service</p>
+                  </div>
+                  <div class="assembly-price">$49.99</div>
+                </div>
+                <div
+                  class="assembly-option"
+                  onclick="selectAssembly(3)"
+                  data-price="0.00"
+                >
+                  <div>
+                    <h5>Self Assembly</h5>
+                    <p class="text-secondary">Ship components only</p>
+                  </div>
+                  <div class="assembly-price">$0.00</div>
+                </div>
+              </div>
+
+              <!-- Checkout Button -->
+              <button
+                class="btn btn-primary w-100 mt-3"
+                onclick="proceedToCheckout()"
+                id="checkoutButton"
+                disabled
+              >
+                <i class="fas fa-lock"></i> Proceed to Secure Checkout
+              </button>
+
+              <!-- Save Cart -->
+              <div class="save-cart mt-2">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="saveCart" checked />
+                  Save cart for later
+                </label>
+              </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="card mt-3 text-center">
+              <div class="trust-badges">
+                <div class="trust-badge">
+                  <i class="fas fa-shield-alt"></i>
+                  <span>Secure Payment</span>
+                </div>
+                <div class="trust-badge">
+                  <i class="fas fa-truck"></i>
+                  <span>Free Returns</span>
+                </div>
+                <div class="trust-badge">
+                  <i class="fas fa-certificate"></i>
+                  <span>3-Year Warranty</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Cart Management
+      let cart = []
+      let selectedShipping = {
+        name: 'Express Shipping',
+        price: 49.99,
+        days: '2-3 business days',
+      }
+
+      let selectedAssembly = {
+        name: 'Premium Assembly',
+        price: 99.99,
+        description: 'Professional build with cable management',
+      }
+
+      // DOM Elements
+      const cartItemsList = document.getElementById('cartItemsList')
+      const emptyCart = document.getElementById('emptyCart')
+      const cartWithItems = document.getElementById('cartWithItems')
+      const cartItemCount = document.getElementById('cartItemCount')
+      const checkoutButton = document.getElementById('checkoutButton')
+
+      // Initialize cart
+      function initializeCart() {
+        // Load cart from localStorage
+        loadCartFromStorage()
+
+        // Load selections from localStorage
+        loadSelectionsFromStorage()
+
+        if (cart.length === 0) {
+          showEmptyCart()
+        } else {
+          showCartItems()
+          updateCartDisplay()
+        }
+
+        // Update selections in UI
+        updateSelectionsUI()
+      }
+
+      // Load cart from localStorage
+      function loadCartFromStorage() {
+        const savedCart = localStorage.getItem('cart')
+        if (savedCart) {
+          try {
+            cart = JSON.parse(savedCart)
+            console.log('Cart loaded from storage:', cart)
+          } catch (e) {
+            console.error('Error parsing cart from localStorage:', e)
+            cart = []
+          }
+        }
+      }
+
+      // Load selections from localStorage
+      function loadSelectionsFromStorage() {
+        const savedShipping = localStorage.getItem('selectedShipping')
+        const savedAssembly = localStorage.getItem('selectedAssembly')
+
+        if (savedShipping) {
+          try {
+            selectedShipping = JSON.parse(savedShipping)
+          } catch (e) {
+            console.error('Error parsing shipping:', e)
+          }
+        }
+
+        if (savedAssembly) {
+          try {
+            selectedAssembly = JSON.parse(savedAssembly)
+          } catch (e) {
+            console.error('Error parsing assembly:', e)
+          }
+        }
+      }
+
+      // Save cart to localStorage
+      function saveCartToStorage() {
+        try {
+          localStorage.setItem('cart', JSON.stringify(cart))
+
+          // Also save to cart for backward compatibility if needed
+          localStorage.setItem('pcCart', JSON.stringify(cart))
+        } catch (e) {
+          console.error('Error saving cart to localStorage:', e)
+        }
+      }
+
+      // Save selections to localStorage
+      function saveSelectionsToStorage() {
+        try {
+          localStorage.setItem(
+            'selectedShipping',
+            JSON.stringify(selectedShipping),
+          )
+          localStorage.setItem(
+            'selectedAssembly',
+            JSON.stringify(selectedAssembly),
+          )
+
+          // Also save for backward compatibility
+          localStorage.setItem('pcShipping', JSON.stringify(selectedShipping))
+          localStorage.setItem('pcAssembly', JSON.stringify(selectedAssembly))
+        } catch (e) {
+          console.error('Error saving selections to localStorage:', e)
+        }
+      }
+
+      // Show empty cart state
+      function showEmptyCart() {
+        emptyCart.style.display = 'block'
+        cartWithItems.style.display = 'none'
+        checkoutButton.disabled = true
+      }
+
+      // Show cart with items
+      function showCartItems() {
+        emptyCart.style.display = 'none'
+        cartWithItems.style.display = 'block'
+        checkoutButton.disabled = false
+      }
+
+      // Update quantity
+      function updateQuantity(productId, change) {
+        const item = cart.find((item) => item.id === productId)
+        if (item) {
+          item.quantity = (item.quantity || 1) + change
+          if (item.quantity < 1) {
+            removeItem(productId)
+          } else {
+            updateCartDisplay()
+          }
+        }
+      }
+
+      // Remove item from cart
+      function removeItem(productId) {
+        cart = cart.filter((item) => item.id !== productId)
+        saveCartToStorage()
+        if (cart.length === 0) {
+          showEmptyCart()
+        } else {
+          updateCartDisplay()
+        }
+      }
+
+      // Clear cart
+      function clearCart() {
+        if (confirm('Are you sure you want to clear your cart?')) {
+          cart = []
+          saveCartToStorage()
+          showEmptyCart()
+          updateCartCount()
+        }
+      }
+
+      // Update cart display
+      function updateCartDisplay() {
+        // Save cart to storage
+        saveCartToStorage()
+
+        // Update cart items list
+        cartItemsList.innerHTML = cart
+          .map(
+            (item) => `
+                <div class="cart-item">
+                    <div class="cart-item-details">
+                        <h4>${item.name || 'Unnamed Product'}</h4>
+                        <div class="cart-item-specs">${item.specs || 'No specifications available'}</div>
+                        <div class="${item.stock === 'in-stock' ? 'text-success' : item.stock === 'low-stock' ? 'text-warning' : 'text-secondary'} mt-1">
+                            <i class="${item.stock === 'in-stock' ? 'fas fa-check-circle' : item.stock === 'low-stock' ? 'fas fa-exclamation-triangle' : 'fas fa-times-circle'}"></i> 
+                            ${item.stock === 'in-stock' ? 'In Stock' : item.stock === 'low-stock' ? 'Low Stock' : 'Out of Stock'}
+                        </div>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                        <input type="text" class="quantity-input" id="quantity-${item.id}" value="${item.quantity || 1}" readonly>
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                    </div>
+                    <div>
+                        <div class="cart-item-price" id="price-${item.id}">$${((item.price || 0) * (item.quantity || 1)).toFixed(2)}</div>
+                        <button class="cart-item-remove" onclick="removeItem(${item.id})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            `,
+          )
+          .join('')
+
+        updateCartCount()
+        updateCartSummary()
+        updateCompatibilityStatus()
+      }
+
+      // Update cart count
+      function updateCartCount() {
+        const totalItems = cart.reduce(
+          (sum, item) => sum + (item.quantity || 1),
+          0,
+        )
+        document.querySelectorAll('.cart-count').forEach((el) => {
+          el.textContent = totalItems
+        })
+        cartItemCount.textContent = totalItems
+      }
+
+      // Update cart summary
+      function updateCartSummary() {
+        const subtotal = cart.reduce(
+          (sum, item) => sum + (item.price || 0) * (item.quantity || 1),
+          0,
+        )
+        const shipping = selectedShipping.price || 0
+        const assembly = selectedAssembly.price || 0
+        const tax = subtotal * 0.08 // 8% tax
+        const total = subtotal + shipping + assembly + tax
+
+        // Update summary display
+        document.getElementById('summarySubtotal').textContent =
+          `$${subtotal.toFixed(2)}`
+        document.getElementById('summaryShipping').textContent =
+          `$${shipping.toFixed(2)}`
+        document.getElementById('summaryAssembly').textContent =
+          `$${assembly.toFixed(2)}`
+        document.getElementById('summaryTax').textContent = `$${tax.toFixed(2)}`
+        document.getElementById('summaryTotal').textContent =
+          `$${total.toFixed(2)}`
+      }
+
+      // Update compatibility status
+      function updateCompatibilityStatus() {
+        const compatibilityStatus = document.getElementById(
+          'compatibilityStatus',
+        )
+        const powerDraw = document.getElementById('estimatedPowerDraw')
+        const recommendedPSU = document.getElementById('recommendedPSU')
+
+        // Simple compatibility check based on categories
+        const categories = cart.map((item) => item.category)
+        const hasCPU = categories.includes('cpu')
+        const hasMotherboard = categories.includes('motherboard')
+        const hasRAM = categories.includes('ram')
+
+        let status = 'ok'
+        let message = 'All components compatible'
+        let details = 'Your selected components work well together'
+
+        if (!hasCPU) {
+          status = 'warning'
+          message = 'Missing CPU'
+          details = 'Add a processor to complete your build'
+        } else if (!hasMotherboard) {
+          status = 'warning'
+          message = 'Missing Motherboard'
+          details = 'Add a motherboard to complete your build'
+        } else if (!hasRAM) {
+          status = 'warning'
+          message = 'Missing RAM'
+          details = 'Add memory to complete your build'
+        }
+
+        // Calculate estimated power draw (simplified)
+        let estimatedPower = 0
+        cart.forEach((item) => {
+          if (item.category === 'cpu') estimatedPower += 150
+          if (item.category === 'gpu') estimatedPower += 300
+          if (item.category === 'ram') estimatedPower += 50
+          if (item.category === 'storage') estimatedPower += 30
+        })
+
+        // Set power values
+        powerDraw.textContent = `${estimatedPower}W`
+        recommendedPSU.textContent = `${Math.max(estimatedPower + 150, 500)}W`
+
+        // Update compatibility status display
+        compatibilityStatus.className = `compatibility-status compatibility-${status}`
+        compatibilityStatus.innerHTML = `
+          <h4>
+            <i class="fas fa-${status === 'ok' ? 'check-circle' : status === 'warning' ? 'exclamation-triangle' : 'times-circle'}"></i> 
+            ${message}
+          </h4>
+          <p>${details}</p>
+        `
+      }
+
+      // Apply discount code
+      function applyDiscount() {
+        const code = document.getElementById('discountCode').value
+        if (code === 'PCBUILDER10') {
+          alert('Discount applied: 10% off your order!')
+          // Apply discount logic here
+          updateCartSummary()
+        } else if (code) {
+          alert('Invalid discount code')
+        }
+      }
+
+      // Select shipping option
+      function selectShipping(option) {
+        document.querySelectorAll('.shipping-option').forEach((el) => {
+          el.classList.remove('selected')
+        })
+
+        const selectedOption = document.querySelector(
+          `.shipping-option:nth-child(${option})`,
+        )
+        selectedOption.classList.add('selected')
+
+        // Update shipping selection
+        selectedShipping = {
+          name: selectedOption.querySelector('h5').textContent,
+          price: parseFloat(selectedOption.dataset.price),
+          days: selectedOption.querySelector('.text-secondary').textContent,
+        }
+
+        updateCartSummary()
+        saveSelectionsToStorage()
+      }
+
+      // Select assembly option
+      function selectAssembly(option) {
+        document.querySelectorAll('.assembly-option').forEach((el) => {
+          el.classList.remove('selected')
+        })
+
+        const selectedOption = document.querySelector(
+          `.assembly-option:nth-child(${option})`,
+        )
+        selectedOption.classList.add('selected')
+
+        // Update assembly selection
+        selectedAssembly = {
+          name: selectedOption.querySelector('h5').textContent,
+          price: parseFloat(selectedOption.dataset.price),
+          description:
+            selectedOption.querySelector('.text-secondary').textContent,
+        }
+
+        updateCartSummary()
+        saveSelectionsToStorage()
+      }
+
+      // Update selections UI
+      function updateSelectionsUI() {
+        // Update shipping selection
+        const shippingOptions = document.querySelectorAll('.shipping-option')
+        shippingOptions.forEach((option, index) => {
+          const optionName = option.querySelector('h5').textContent
+          if (optionName === selectedShipping.name) {
+            option.classList.add('selected')
+          } else {
+            option.classList.remove('selected')
+          }
+        })
+
+        // Update assembly selection
+        const assemblyOptions = document.querySelectorAll('.assembly-option')
+        assemblyOptions.forEach((option, index) => {
+          const optionName = option.querySelector('h5').textContent
+          if (optionName === selectedAssembly.name) {
+            option.classList.add('selected')
+          } else {
+            option.classList.remove('selected')
+          }
+        })
+      }
+
+      // Proceed to checkout
+      function proceedToCheckout() {
+        if (cart.length === 0) {
+          alert('Your cart is empty. Please add items to proceed.')
+          return
+        }
+
+        // Prepare checkout data
+        const subtotal = cart.reduce(
+          (sum, item) => sum + (item.price || 0) * (item.quantity || 1),
+          0,
+        )
+        const tax = subtotal * 0.08
+        const total =
+          subtotal + selectedShipping.price + selectedAssembly.price + tax
+
+        const checkoutData = {
+          items: cart,
+          shipping: selectedShipping,
+          assembly: selectedAssembly,
+          summary: {
+            subtotal: subtotal,
+            shipping: selectedShipping.price,
+            assembly: selectedAssembly.price,
+            tax: tax,
+            total: total,
+          },
+          timestamp: new Date().toISOString(),
+        }
+
+        try {
+          // Save checkout data to localStorage
+          localStorage.setItem('checkoutData', JSON.stringify(checkoutData))
+
+          // Redirect to checkout/review page
+          window.location.href = 'review.html'
+        } catch (e) {
+          console.error('Error saving checkout data:', e)
+          alert('Error processing checkout. Please try again.')
+        }
+      }
+
+      // Initialize on page load
+      document.addEventListener('DOMContentLoaded', initializeCart)
+    </script>
+
+    <!-- UNIFIED FOOTER -->
+    <footer class="simple-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: About -->
+          <div class="footer-col">
+            <a href="index.html" class="logo mb-3 d-inline-block">
+              <i class="fas fa-desktop"></i> PC Builder Pro
+            </a>
+            <p>
+              Premium custom PC building service with expert support and
+              high-quality components.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links-col">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Components</a></li>
+              <li><a href="blogs.html">Blog & Guides</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="terms-and-services.html">Terms & Services</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="404.html">404 Error</a></li>
+            </ul>
+          </div>
+          <!-- Column 3: Contact -->
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>
+              <i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Avenue,
+              Silicon Valley, CA 94025
+            </p>
+            <p><i class="fas fa-phone mr-2"></i> 1-800-PC-BUILD</p>
+            <p><i class="fas fa-envelope mr-2"></i> support@pcbuilderpro.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ASR PC BUILDER PRO. All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        function highlightCurrentPage() {
+          const currentPath = window.location.pathname
+          const navLinks = document.querySelectorAll('.nav-link')
+
+          // First, remove all active classes
+          navLinks.forEach((link) => {
+            link.classList.remove('active')
+          })
+
+          // Check each link against current URL
+          navLinks.forEach((link) => {
+            const linkPath = link.getAttribute('href')
+
+            // If the link's href matches the current page
+            if (currentPath.endsWith(linkPath)) {
+              link.classList.add('active')
+            }
+
+            // Special handling for home page
+            if (
+              currentPath.endsWith('/') ||
+              currentPath.endsWith('/index.html')
+            ) {
+              if (linkPath === 'index.html') {
+                link.classList.add('active')
+              }
+            }
+
+            // Handle relative paths
+            if (
+              linkPath === currentPath ||
+              (currentPath === '' && linkPath === 'index.html') ||
+              (currentPath.includes(linkPath) &&
+                linkPath !== '' &&
+                linkPath !== '#')
+            ) {
+              link.classList.add('active')
+            }
+          })
+        }
+
+        // Run the function
+        highlightCurrentPage()
+
+        // Optional: Re-run if using client-side routing
+        window.addEventListener('popstate', highlightCurrentPage)
+      })
+    </script>
+    <!-- Theme Toggle Button -->
+
+    <!-- Theme JavaScript -->
+    <script src="navigation.js"></script>
+    <script src="theme.js"></script>
+  </body>
+</html>

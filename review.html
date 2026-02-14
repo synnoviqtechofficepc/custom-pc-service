@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Review Order - PC Builder Pro</title>
+    <link rel="stylesheet" href="stylelo.css" />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="responsive.css" />
+    <!-- Add these CSS files -->
+    <link rel="stylesheet" href="theme-toggle.css" />
+    <link rel="stylesheet" href="theme-override.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .review-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: var(--spacing-md) 0;
+        margin-bottom: var(--spacing-md);
+      }
+
+      .review-container {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-xl);
+      }
+
+      @media (max-width: 992px) {
+        .review-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .order-summary-card {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-md);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: var(--spacing-sm);
+      }
+
+      .items-list {
+        margin: var(--spacing-md) 0;
+      }
+
+      .review-item {
+        display: flex;
+        justify-content: space-between;
+        padding: var(--spacing-sm) 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .address-card {
+        background: var(--bg-light);
+        border-radius: var(--radius-md);
+        padding: var(--spacing-sm);
+        margin: var(--spacing-sm) 0;
+      }
+
+      .payment-method-card {
+        background: var(--bg-light);
+        border-radius: var(--radius-md);
+        padding: var(--spacing-sm);
+        margin: var(--spacing-sm) 0;
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+      }
+
+      .edit-btn {
+        color: var(--primary);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .back-to-cart {
+        display: inline-block;
+        margin-bottom: var(--spacing-md);
+        color: var(--primary);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- UNIFIED HEADER -->
+    <header class="sticky-header">
+      <nav class="navbar container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-desktop"></i> PC Builder Pro
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item-dropdown">
+            <a href="index.html" class="nav-link">Home <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <a href="index.html" class="dropdown-item"><i class="fas fa-house"></i> Home 1</a>
+              <a href="home-v2.html" class="dropdown-item"><i class="fas fa-bolt"></i> Home 2</a>
+            </div>
+          </li>
+          <li><a href="products.html" class="nav-link active">Components</a></li>
+          <li><a href="blogs.html" class="nav-link">Blog & Guides</a></li>
+          <li><a href="aboutus.html" class="nav-link">About Us</a></li>
+          <li class="mobile-only">
+            <a href="#" id="themeToggleMobile" class="nav-link">
+              <i class="fas fa-moon"></i> Theme
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="#" id="rtlToggleMobile" class="nav-link">
+              <i class="fas fa-language"></i> RTL
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="cart.html" class="nav-link">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-user"></i> Dashboard
+            </a>
+          </li>
+        </ul>
+
+        <div class="header-actions">
+          <div class="cart-icon" onclick="window.location.href = 'cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </div>
+          <button id="themeToggleHeader" class="header-btn" title="Toggle Theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="rtlToggleHeader" class="header-btn" title="Toggle RTL">
+            <i class="fas fa-language"></i>
+          </button>
+          <a href="dashboard.html" class="header-btn" title="Dashboard">
+            <i class="fas fa-user"></i>
+          </a>
+          <button class="hamburger" id="hamburger-menu" title="Toggle Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <script src="navigation.js"></script>
+
+    <!-- Review Header -->
+    <section class="review-header">
+      <div class="container">
+        <h1>Review Your Order</h1>
+        <p class="mt-2">Please review your items and shipping information</p>
+      </div>
+    </section>
+
+    <!-- Checkout Stepper -->
+    <div class="container mt-4">
+      <div class="checkout-stepper">
+        <div class="step completed">
+          <div class="step-icon"><i class="fas fa-check"></i></div>
+          <div class="step-label">Cart</div>
+        </div>
+        <div class="step active">
+          <div class="step-icon">2</div>
+          <div class="step-label">Review</div>
+        </div>
+        <div class="step">
+          <div class="step-icon">3</div>
+          <div class="step-label">Payment</div>
+        </div>
+        <div class="step">
+          <div class="step-icon">4</div>
+          <div class="step-label">Success</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <section class="container">
+      <a href="cart.html" class="back-to-cart">
+        <i class="fas fa-arrow-left"></i> Back to Cart
+      </a>
+
+      <div class="review-container">
+        <!-- Left Column: Order Details -->
+        <div class="left-column">
+          <!-- Order Items -->
+          <div class="order-summary-card">
+            <h2><i class="fas fa-shopping-bag"></i> Order Items</h2>
+            <div class="items-list" id="orderItems">
+              <!-- Items will be loaded dynamically -->
+            </div>
+          </div>
+
+          <!-- Shipping Information -->
+          <div class="order-summary-card">
+            <div class="d-flex justify-between align-center">
+              <h2><i class="fas fa-truck"></i> Shipping Information</h2>
+              <button class="edit-btn" onclick="editShipping()">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+            </div>
+            <div class="address-card">
+              <h4>Shipping Address</h4>
+              <div id="shippingAddress">
+                <!-- Shipping address will be loaded dynamically -->
+              </div>
+              <div class="mt-2">
+                <strong>Method:</strong>
+                <span id="shippingMethod">Express Shipping</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Assembly Service -->
+          <div class="order-summary-card">
+            <div class="d-flex justify-between align-center">
+              <h2><i class="fas fa-tools"></i> Assembly Service</h2>
+              <button class="edit-btn" onclick="editAssembly()">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+            </div>
+            <div class="address-card">
+              <div id="assemblyService">
+                <!-- Assembly service will be loaded dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- PC Builder Pro Guarantee (New Component for bottom left) -->
+          <div class="card mt-3">
+            <h3 class="mb-3"><i class="fas fa-certificate text-primary"></i> PC Builder Pro Guarantee</h3>
+            <div class="grid grid-2 gap-3">
+              <div class="d-flex align-center gap-2">
+                <i class="fas fa-vial text-success"></i>
+                <div class="small">
+                  <strong>24h Stress Testing</strong>
+                  <p class="text-secondary m-0">Rigorous stability checks</p>
+                </div>
+              </div>
+              <div class="d-flex align-center gap-2">
+                <i class="fas fa-broom text-success"></i>
+                <div class="small">
+                  <strong>Pro Cable MGMT</strong>
+                  <p class="text-secondary m-0">Ultra-clean aesthetics</p>
+                </div>
+              </div>
+              <div class="d-flex align-center gap-2">
+                <i class="fas fa-box-open text-success"></i>
+                <div class="small">
+                  <strong>Safe Shipping</strong>
+                  <p class="text-secondary m-0">Insured & double-boxed</p>
+                </div>
+              </div>
+              <div class="d-flex align-center gap-2">
+                <i class="fas fa-shield-alt text-success"></i>
+                <div class="small">
+                  <strong>Standard Warranty</strong>
+                  <p class="text-secondary m-0">3-year protection</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Need Help? (Moved from bottom) -->
+          <div class="policy-card mt-3">
+            <h4><i class="fas fa-headset"></i> Need Help?</h4>
+            <p class="text-secondary mb-3">Our support team is here to assist you</p>
+            <div class="support-options">
+              <div class="support-item">
+                <i class="fas fa-phone-alt text-primary"></i>
+                <div>
+                  <strong>Call Us</strong>
+                  <p class="text-secondary m-0">1-800-PC-BUILD</p>
+                </div>
+              </div>
+              <div class="support-item">
+                <i class="fas fa-envelope text-primary"></i>
+                <div>
+                  <strong>Email Support</strong>
+                  <p class="text-secondary m-0">support@pcbuilderpro.com</p>
+                </div>
+              </div>
+              <div class="support-item">
+                <i class="fas fa-comments text-primary"></i>
+                <div>
+                  <strong>Live Chat</strong>
+                  <p class="text-secondary m-0">Available 24/7</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Order Summary & Payment -->
+        <div class="right-column">
+          <!-- Order Summary -->
+          <div class="order-summary-card">
+            <h2><i class="fas fa-receipt"></i> Order Summary</h2>
+            <div class="summary-details mt-3">
+              <div class="review-item">
+                <span>Subtotal</span>
+                <span id="subtotal">$0.00</span>
+              </div>
+              <div class="review-item">
+                <span>Shipping</span>
+                <span id="shippingCost">$0.00</span>
+              </div>
+              <div class="review-item">
+                <span>Assembly</span>
+                <span id="assemblyCost">$0.00</span>
+              </div>
+              <div class="review-item">
+                <span>Tax</span>
+                <span id="tax">$0.00</span>
+              </div>
+              <div
+                class="review-item"
+                style="
+                  font-size: 1.25rem;
+                  font-weight: 700;
+                  color: var(--primary);
+                "
+              >
+                <span>Total</span>
+                <span id="total">$0.00</span>
+              </div>
+            </div>
+
+            <!-- Estimated Delivery (New Component) -->
+            <div class="mt-4 p-3 bg-light rounded border-left-primary">
+              <div class="d-flex align-center gap-2 mb-1">
+                <i class="fas fa-calendar-check text-primary"></i>
+                <h4 class="m-0">Estimated Delivery</h4>
+              </div>
+              <p class="text-secondary small" id="deliveryDateRange">Loading delivery estimates...</p>
+            </div>
+
+            <!-- Discount Code -->
+            <div class="discount-section mt-3">
+              <h4>Discount Code</h4>
+              <div class="d-flex gap-2 mt-2">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter code"
+                  id="discountCode"
+                />
+                <button class="btn btn-outline" onclick="applyDiscount()">
+                  Apply
+                </button>
+              </div>
+              <div
+                id="discountMessage"
+                class="mt-2"
+                style="display: none"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="order-summary-card">
+            <h2><i class="fas fa-credit-card"></i> Payment Method</h2>
+            <div class="payment-method-card">
+              <i class="far fa-credit-card fa-2x"></i>
+              <div>
+                <h4>Credit/Debit Card</h4>
+                <p class="text-secondary">Ending in 4242</p>
+              </div>
+              <button
+                class="edit-btn"
+                style="margin-left: auto"
+                onclick="editPayment()"
+              >
+                <i class="fas fa-edit"></i> Edit
+              </button>
+            </div>
+          </div>
+
+          <!-- Terms and Proceed -->
+          <div class="order-summary-card">
+            <div class="form-group">
+              <input type="checkbox" id="acceptTerms" />
+              <label for="acceptTerms">
+                I agree to the
+                <a href="#" class="text-primary">Terms of Service</a> and
+                <a href="#" class="text-primary">Privacy Policy</a>
+              </label>
+            </div>
+            <button
+              class="btn btn-primary w-100 mt-3"
+              onclick="proceedToPayment()"
+            >
+              <i class="fas fa-lock"></i> Proceed to Payment
+            </button>
+            <p class="text-center text-secondary mt-2">
+              <i class="fas fa-shield-alt"></i> Your payment is secure and
+              encrypted
+            </p>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="card mt-3 text-center">
+            <div class="trust-badges">
+              <div class="trust-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Payment</span>
+              </div>
+              <div class="trust-badge">
+                <i class="fas fa-truck"></i>
+                <span>Free Returns</span>
+              </div>
+              <div class="trust-badge">
+                <i class="fas fa-certificate"></i>
+                <span>3-Year Warranty</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Order Policies (Moved from bottom) -->
+          <div class="policy-card mt-3">
+            <h4><i class="fas fa-info-circle"></i> Order Policies</h4>
+            <ul class="policy-list">
+              <li>Free 30-day returns on unused components</li>
+              <li>24/7 technical support for assembly</li>
+              <li>Manufacturer warranty protection</li>
+              <li>Secure, encrypted transaction</li>
+              <li>Fast shipping with real-time tracking</li>
+              <li>Expert consultation included</li>
+              <li>Price match guarantee</li>
+              <li>100% genuine parts guarantee</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Load checkout data from localStorage
+      function loadCheckoutData() {
+        const checkoutData = JSON.parse(localStorage.getItem('checkoutData'))
+
+        if (!checkoutData) {
+          window.location.href = 'cart.html'
+          return
+        }
+
+        // Update cart count
+        const totalItems = checkoutData.items.reduce(
+          (sum, item) => sum + item.quantity,
+          0,
+        )
+        document.querySelector('.cart-count').textContent = totalItems
+
+        // Display order items
+        const orderItemsDiv = document.getElementById('orderItems')
+        orderItemsDiv.innerHTML = checkoutData.items
+          .map(
+            (item) => `
+                <div class="review-item">
+                    <div>
+                        <h5>${item.name}</h5>
+                        <p class="text-secondary">Qty: ${item.quantity}</p>
+                    </div>
+                    <div class="text-right">
+                        <div>$${(item.price * item.quantity).toFixed(2)}</div>
+                    </div>
+                </div>
+            `,
+          )
+          .join('')
+
+        // Calculate and display totals
+        const subtotal = checkoutData.items.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0,
+        )
+        const shippingCost =
+          checkoutData.shipping === 'Express Shipping'
+            ? 49.99
+            : checkoutData.shipping === 'Standard Shipping'
+              ? 24.99
+              : 0
+        const assemblyCost =
+          checkoutData.assembly === 'Premium Assembly'
+            ? 99.99
+            : checkoutData.assembly === 'Standard Assembly'
+              ? 49.99
+              : 0
+        const tax = subtotal * 0.08
+        const total = subtotal + shippingCost + assemblyCost + tax
+
+        document.getElementById('subtotal').textContent =
+          `$${subtotal.toFixed(2)}`
+        document.getElementById('shippingCost').textContent =
+          `$${shippingCost.toFixed(2)}`
+        document.getElementById('shippingMethod').textContent =
+          checkoutData.shipping
+        document.getElementById('assemblyCost').textContent =
+          `$${assemblyCost.toFixed(2)}`
+        document.getElementById('assemblyService').innerHTML = `
+                <h4>${checkoutData.assembly}</h4>
+                <p class="text-secondary">Professional PC assembly and testing</p>
+            `
+        document.getElementById('tax').textContent = `$${tax.toFixed(2)}`
+        document.getElementById('total').textContent = `$${total.toFixed(2)}`
+
+        // Set default shipping address
+        document.getElementById('shippingAddress').innerHTML = `
+                <p>John Doe</p>
+                <p>123 Main Street</p>
+                <p>New York, NY 10001</p>
+                <p>United States</p>
+                <p>john@example.com</p>
+                <p>(123) 456-7890</p>
+            `
+
+        // Set estimated delivery date range
+        const today = new Date();
+        const minDays = checkoutData.shipping === 'Express Shipping' ? 2 : (checkoutData.shipping === 'Standard Shipping' ? 5 : 7);
+        const maxDays = checkoutData.shipping === 'Express Shipping' ? 3 : (checkoutData.shipping === 'Standard Shipping' ? 7 : 10);
+        
+        const minDate = new Date(today.getTime() + minDays * 24 * 60 * 60 * 1000);
+        const maxDate = new Date(today.getTime() + maxDays * 24 * 60 * 60 * 1000);
+        
+        const options = { month: 'short', day: 'numeric' };
+        document.getElementById('deliveryDateRange').textContent = 
+          `${minDate.toLocaleDateString(undefined, options)} - ${maxDate.toLocaleDateString(undefined, options)}, ${maxDate.getFullYear()}`;
+      }
+
+      function editShipping() {
+        alert('Redirecting to shipping information edit...')
+        // In a real application, this would open a form or redirect to a shipping page
+      }
+
+      function editAssembly() {
+        alert('Redirecting to assembly service edit...')
+        // In a real application, this would open a form or redirect to assembly selection
+      }
+
+      function editPayment() {
+        alert('Redirecting to payment method edit...')
+        // In a real application, this would open a form or redirect to payment method selection
+      }
+
+      function applyDiscount() {
+        const code = document.getElementById('discountCode').value
+        const messageDiv = document.getElementById('discountMessage')
+
+        if (code === 'PCBUILDER10') {
+          messageDiv.innerHTML =
+            '<span class="text-success"><i class="fas fa-check-circle"></i> 10% discount applied!</span>'
+          messageDiv.style.display = 'block'
+          // Apply discount logic here
+        } else if (code) {
+          messageDiv.innerHTML =
+            '<span class="text-danger"><i class="fas fa-times-circle"></i> Invalid discount code</span>'
+          messageDiv.style.display = 'block'
+        }
+      }
+
+      function proceedToPayment() {
+        if (!document.getElementById('acceptTerms').checked) {
+          alert('Please accept the terms and conditions to proceed')
+          return
+        }
+
+        // Save review data and proceed to payment
+        const reviewData =
+          JSON.parse(localStorage.getItem('checkoutData')) || {}
+        reviewData.acceptedTerms = true
+        reviewData.reviewedAt = new Date().toISOString()
+        localStorage.setItem('checkoutData', JSON.stringify(reviewData))
+
+        // Redirect to payment page
+        window.location.href = 'payment.html'
+      }
+
+      // Load data when page loads
+      document.addEventListener('DOMContentLoaded', loadCheckoutData)
+    </script>
+    <!-- UNIFIED FOOTER -->
+    <footer class="simple-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: About -->
+          <div class="footer-col">
+            <a href="index.html" class="logo mb-3 d-inline-block">
+              <i class="fas fa-desktop"></i> PC Builder Pro
+            </a>
+            <p>
+              Premium custom PC building service with expert support and
+              high-quality components.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links-col">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Components</a></li>
+              <li><a href="blogs.html">Blog & Guides</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="terms-and-services.html">Terms & Services</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="404.html">404 Error</a></li>
+            </ul>
+          </div>
+          <!-- Column 3: Contact -->
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>
+              <i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Avenue,
+              Silicon Valley, CA 94025
+            </p>
+            <p><i class="fas fa-phone mr-2"></i> 1-800-PC-BUILD</p>
+            <p><i class="fas fa-envelope mr-2"></i> support@pcbuilderpro.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ASR PC BUILDER PRO. All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+    <!-- Theme Toggle Button -->
+
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        function highlightCurrentPage() {
+          const currentPath = window.location.pathname
+          const navLinks = document.querySelectorAll('.nav-link')
+
+          // First, remove all active classes
+          navLinks.forEach((link) => {
+            link.classList.remove('active')
+          })
+
+          // Check each link against current URL
+          navLinks.forEach((link) => {
+            const linkPath = link.getAttribute('href')
+
+            // If the link's href matches the current page
+            if (currentPath.endsWith(linkPath)) {
+              link.classList.add('active')
+            }
+
+            // Special handling for home page
+            if (
+              currentPath.endsWith('/') ||
+              currentPath.endsWith('/index.html')
+            ) {
+              if (linkPath === 'index.html') {
+                link.classList.add('active')
+              }
+            }
+
+            // Handle relative paths
+            if (
+              linkPath === currentPath ||
+              (currentPath === '' && linkPath === 'index.html') ||
+              (currentPath.includes(linkPath) &&
+                linkPath !== '' &&
+                linkPath !== '#')
+            ) {
+              link.classList.add('active')
+            }
+          })
+        }
+
+        // Run the function
+        highlightCurrentPage()
+
+        // Optional: Re-run if using client-side routing
+        window.addEventListener('popstate', highlightCurrentPage)
+      })
+    </script>
+    <!-- Theme JavaScript -->
+    <script src="theme.js"></script>
+  </body>
+</html>

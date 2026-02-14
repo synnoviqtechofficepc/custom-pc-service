@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PC Builder Pro - Elite Custom PC Services</title>
+    
+    <!-- ===== CSS LINKS ===== -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="responsive.css" />
+    <link rel="stylesheet" href="theme-toggle.css" />
+    <link rel="stylesheet" href="theme-override.css" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --v2-primary: #6366f1;
+        --v2-secondary: #4f46e5;
+        --v2-accent: #f59e0b;
+        --v2-bg-soft: #f8fafc;
+        --v2-text-main: #0f172a;
+        --v2-text-muted: #64748b;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+
+      h1, h2, h3, h4, .logo {
+        font-family: 'Outfit', sans-serif;
+      }
+
+      .hero-v2 {
+        padding: 3rem 0;
+        background: 
+          radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+          radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 50%),
+          #ffffff;
+        color: var(--v2-text-main);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero-v2::before {
+        content: '';
+        position: absolute;
+        top: -10%;
+        right: -10%;
+        width: 40%;
+        height: 40%;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+        filter: blur(80px);
+        z-index: 0;
+      }
+
+      .hero-v2-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -2px;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-subtitle {
+        color: var(--v2-text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        max-width: 90%;
+      }
+
+      .hero-v2-image img {
+        width: 100%;
+        max-width: 550px;
+        filter: drop-shadow(0 30px 60px rgba(99, 102, 241, 0.2));
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0); }
+        50% { transform: translateY(-30px) rotate(2deg); }
+      }
+
+      .btn-v2 {
+        padding: 1rem 2rem;
+        border-radius: 1rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+      }
+
+      .btn-v2-primary {
+        background: var(--v2-primary);
+        color: white;
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+      }
+
+      .btn-v2-primary:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+        background: var(--v2-secondary);
+      }
+
+      .btn-v2-secondary {
+        background: white;
+        color: var(--v2-text-main);
+        border: 2px solid #e2e8f0;
+      }
+
+      .btn-v2-secondary:hover {
+        transform: translateY(-5px);
+        border-color: var(--v2-primary);
+        color: var(--v2-primary);
+      }
+
+      .v2-services {
+        padding: 3rem 0;
+        background: #fdfdfd;
+      }
+
+      .v2-service-card {
+        padding: 2rem 1.5rem;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border-radius: 1.5rem;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+        text-align: center;
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .v2-service-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 60px rgba(99, 102, 241, 0.1);
+        border-color: var(--v2-primary);
+      }
+
+      .v2-icon-box {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(99, 102, 241, 0.05) 100%);
+        color: var(--v2-primary);
+        border-radius: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.2rem;
+        margin: 0 auto 1rem;
+        transition: all 0.4s ease;
+      }
+
+      .v2-service-card:hover .v2-icon-box {
+        background: var(--v2-primary);
+        color: white;
+        transform: rotate(10deg) scale(1.1);
+      }
+
+      .elite-builds {
+        padding: 3rem 0;
+        background: white;
+      }
+
+      .elite-build-card {
+        display: grid;
+        grid-template-columns: 1.2fr 2fr;
+        background: #ffffff;
+        border-radius: 2rem;
+        overflow: hidden;
+        margin-bottom: 2rem;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+        border: 1px solid #f1f5f9;
+        transition: all 0.5s ease;
+      }
+
+      .elite-build-card:hover {
+        box-shadow: 0 40px 80px rgba(99, 102, 241, 0.1);
+        transform: scale(1.01);
+      }
+
+      .elite-build-img {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        padding: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .elite-build-img img {
+        width: 100%;
+        max-width: 350px;
+        filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1));
+      }
+
+      .elite-build-info {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .build-badge {
+        display: inline-block;
+        padding: 0.5rem 1.25rem;
+        background: rgba(245, 158, 11, 0.1);
+        color: #d97706;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+        width: flex;
+      }
+
+      .build-specs li {
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--v2-text-muted);
+        font-weight: 500;
+      }
+
+      .build-specs li i {
+        color: var(--v2-primary);
+      }
+
+      @media (max-width: 992px) {
+        .hero-v2-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+          padding-top: 2rem;
+        }
+        .hero-title { font-size: 3rem; }
+        .hero-v2-image { order: -1; }
+        .hero-v2-image img { max-width: 350px; }
+        .cta-buttons { justify-content: center !important; }
+        
+        .elite-build-card {
+          grid-template-columns: 1fr;
+        }
+        .elite-build-info { padding: 3rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="sticky-header">
+      <nav class="navbar container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-desktop"></i> PC Builder Pro
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item-dropdown">
+            <a href="index.html" class="nav-link active">Home <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <a href="index.html" class="dropdown-item"><i class="fas fa-house"></i> Home 1</a>
+              <a href="home-v2.html" class="dropdown-item"><i class="fas fa-bolt"></i> Home 2</a>
+            </div>
+          </li>
+          <li><a href="products.html" class="nav-link">Components</a></li>
+          <li><a href="blogs.html" class="nav-link">Blog & Guides</a></li>
+          <li><a href="aboutus.html" class="nav-link">About Us</a></li>
+          <li class="mobile-only">
+            <a href="#" id="themeToggleMobile" class="nav-link">
+              <i class="fas fa-moon"></i> Theme
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="#" id="rtlToggleMobile" class="nav-link">
+              <i class="fas fa-language"></i> RTL
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="cart.html" class="nav-link">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-user"></i> Dashboard
+            </a>
+          </li>
+        </ul>
+
+        <button class="hamburger" id="hamburger-menu" title="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="header-actions">
+          <div class="cart-icon" onclick="window.location.href = 'cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </div>
+          <button id="themeToggleHeader" class="header-btn" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+          <button id="rtlToggleHeader" class="header-btn" title="Toggle RTL"><i class="fas fa-language"></i></button>
+          <a href="dashboard.html" class="header-btn" title="Dashboard"><i class="fas fa-user"></i></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-v2">
+        <div class="container hero-v2-grid">
+          <div class="hero-v2-content">
+            <h1 class="hero-title">Ultimate Performance, Defined by You</h1>
+            <p class="hero-subtitle">
+              Expert assessment, premium components, and precision assembly for the world's most demanding enthusiasts and professionals.
+            </p>
+            <div class="cta-buttons" style="justify-content: flex-start; gap: 1.5rem;">
+              <a href="products.html" class="btn-v2 btn-v2-primary">
+                Start Your Build <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="review.html" class="btn-v2 btn-v2-secondary">
+                Read Reviews
+              </a>
+            </div>
+          </div>
+          <div class="hero-v2-image">
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&q=80&w=800" alt="High-end Gaming PC" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section class="v2-services">
+        <div class="container">
+          <h2 class="section-title">Expert PC Services</h2>
+          <p class="section-subtitle">We don't just sell parts; we build relationships with our clients.</p>
+          
+          <div class="grid grid-3">
+            <div class="v2-service-card">
+              <div class="v2-icon-box"><i class="fas fa-microchip"></i></div>
+              <h3>Elite Custom Builds</h3>
+              <p>Hand-crafted systems using the highest binned components available on the market.</p>
+            </div>
+            <div class="v2-service-card">
+              <div class="v2-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+              <h3>Expert Repair</h3>
+              <p>Professional diagnosis and repair for any hardware or software issue you might face.</p>
+            </div>
+            <div class="v2-service-card">
+              <div class="v2-icon-box"><i class="fas fa-rocket"></i></div>
+              <h3>Performance Tuning</h3>
+              <p>Unlock the full potential of your hardware with expert BIOS tuning and overclocking.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Elite Builds -->
+      <section class="elite-builds">
+        <div class="container">
+          <h2 class="section-title">Masterpiece Collection</h2>
+          
+          <div class="elite-build-card">
+            <div class="elite-build-img">
+              <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&q=80&w=400" alt="Liquid Cooled PC" />
+            </div>
+            <div class="elite-build-info">
+              <div class="build-badge">Performance King</div>
+              <h3>The Aurora Pro X</h3>
+              <p class="mb-3">Our flagship liquid-cooled workstation designed for 8K video editing and pro-level gaming.</p>
+              <ul class="build-specs mb-4">
+                <li><i class="fas fa-check-circle text-success"></i> Dual RTX 4090 NVLink Configuration</li>
+                <li><i class="fas fa-check-circle text-success"></i> Threadripper 7980X (64 Cores)</li>
+                <li><i class="fas fa-check-circle text-success"></i> 256GB ECC DDR5 Memory</li>
+              </ul>
+              <div class="d-flex align-center justify-between">
+                <span class="v2-price" style="font-size: 2.5rem; font-weight: 800; color: var(--v2-primary);">$12,499</span>
+                <a href="products.html" class="btn-v2 btn-v2-primary">View Full Specs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== UNIFIED FOOTER ===== -->
+    <footer class="simple-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: About -->
+          <div class="footer-col">
+            <a href="index.html" class="logo mb-3 d-inline-block">
+              <i class="fas fa-desktop"></i> PC Builder Pro
+            </a>
+            <p>
+              Premium custom PC building service with expert support and
+              high-quality components.
+            </p>
+            <p>@ 2026 ASR PC BUILDER PRO.All Rights Reserved</p>
+            <div class="footer-social">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links-col">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Components</a></li>
+              <li><a href="blogs.html">Blog & Guides</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="terms-and-services.html">Terms & Services</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="404.html">404 Error</a></li>
+            </ul>
+          </div>
+          <!-- Column 3: Contact -->
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>
+              <i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Avenue,
+              Silicon Valley, CA 94025
+            </p>
+            <p><i class="fas fa-phone mr-2"></i> 1-800-PC-BUILD</p>
+            <p><i class="fas fa-envelope mr-2"></i> support@pcbuilderpro.com</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="main.js" defer></script>
+    <script src="cart.js" defer></script>
+    <script src="navigation.js"></script>
+    <script src="theme.js"></script>
+  </body>
+</html>

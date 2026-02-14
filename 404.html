@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Page Not Found | PC Builder Pro</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="theme-toggle.css" />
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary: #64748b;
+        --bg-color: #ffffff;
+        --text-color: #1e293b;
+        --header-bg: rgba(255, 255, 255, 0.9);
+        --card-bg: #ffffff;
+        --border-color: #e2e8f0;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      [data-theme='dark'] {
+        --bg-color: #0f172a;
+        --text-color: #f8fafc;
+        --header-bg: rgba(15, 23, 42, 0.9);
+        --card-bg: #1e293b;
+        --border-color: #334155;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="error-page">
+        <div class="container d-flex justify-center">
+          <div class="error-card">
+            <div class="error-icon">
+              <i class="fas fa-microchip"></i>
+            </div>
+            <div class="error-content">
+              <h1>404</h1>
+              <h2>Oops! Page Not Found</h2>
+              <p>
+                The page you are looking for might have been removed, had its
+                name changed, or is temporarily unavailable.
+              </p>
+              <div class="error-actions">
+                <a href="index.html" class="btn-primary">
+                  <i class="fas fa-home mr-2"></i> Back to Home
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- UNIFIED FOOTER -->
+    <footer class="simple-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: About -->
+          <div class="footer-col">
+            <a href="index.html" class="logo mb-3 d-inline-block">
+              <i class="fas fa-desktop"></i> PC Builder Pro
+            </a>
+            <p>
+              Premium custom PC building service with expert support and
+              high-quality components.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links-col">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Components</a></li>
+              <li><a href="blogs.html">Blog & Guides</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="terms-and-services.html">Terms & Services</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="404.html">404 Error</a></li>
+            </ul>
+          </div>
+          <!-- Column 3: Contact -->
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>
+              <i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Avenue,
+              Silicon Valley, CA 94025
+            </p>
+            <p><i class="fas fa-phone mr-2"></i> 1-800-PC-BUILD</p>
+            <p><i class="fas fa-envelope mr-2"></i> support@pcbuilderpro.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ASR PC BUILDER PRO. All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        function highlightCurrentPage() {
+          const currentPath = window.location.pathname
+          const navLinks = document.querySelectorAll('.nav-link')
+
+          navLinks.forEach((link) => {
+            link.classList.remove('active')
+          })
+
+          navLinks.forEach((link) => {
+            const linkPath = link.getAttribute('href')
+            if (currentPath.endsWith(linkPath)) {
+              link.classList.add('active')
+            }
+          })
+        }
+        highlightCurrentPage()
+      })
+    </script>
+    <script src="theme.js"></script>
+  </body>
+</html>

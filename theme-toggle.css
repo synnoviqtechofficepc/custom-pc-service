@@ -1,0 +1,91 @@
+/* Floating Action Button Container */
+.theme-toggle-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: auto; /* Reset potential conflict */
+    top: auto;   /* Reset potential conflict */
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Base Button Style */
+.theme-toggle-btn, .rtl-toggle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--primary, #2563eb);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    outline: none;
+}
+
+.theme-toggle-btn:hover, .rtl-toggle-btn:hover {
+    transform: scale(1.1);
+    background-color: var(--primary-dark, #1d4ed8);
+}
+
+.theme-toggle-btn:active, .rtl-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+/* Hide/Show Icons based on state */
+.theme-toggle-btn .theme-icon {
+    display: none;
+}
+
+/* Default state (Light Mode) - Show Moon */
+.theme-toggle-btn .theme-icon.dark {
+    display: inline-block;
+}
+.theme-toggle-btn .theme-icon.light {
+    display: none;
+}
+
+/* Dark Mode State - Show Sun */
+[data-theme='dark'] .theme-toggle-btn {
+    background-color: #f59e0b; /* Orange-ish for sun */
+    color: #1e293b;
+    border: none;
+}
+
+[data-theme='dark'] .theme-toggle-btn:hover {
+    background-color: #d97706;
+}
+
+[data-theme='dark'] .theme-toggle-btn .theme-icon.dark {
+    display: none;
+}
+[data-theme='dark'] .theme-toggle-btn .theme-icon.light {
+    display: inline-block;
+}
+
+/* RTL Button Specifics */
+.rtl-toggle-btn {
+    background-color: var(--secondary, #64748b);
+    font-size: 0.9rem;
+    font-weight: bold;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+[data-theme='dark'] .rtl-toggle-btn {
+    color: white;
+    border: none;
+}
+
+[dir="rtl"] .theme-toggle-container {
+    left: auto;
+    right: 20px;
+}

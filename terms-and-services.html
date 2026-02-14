@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms and Services - PC Builder Pro</title>
+    <link rel="stylesheet" href="stylelo.css">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="responsive.css" />
+    <link rel="stylesheet" href="theme-toggle.css">
+    <link rel="stylesheet" href="theme-override.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      .legal-section {
+        padding: var(--spacing-xl) 0;
+        line-height: 1.6;
+      }
+      .legal-content {
+        max-width: 800px;
+        margin: 0 auto;
+        background: var(--bg-surface, #ffffff);
+        padding: var(--spacing-xl);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-color, #e2e8f0);
+      }
+      .legal-content h2 {
+        margin-top: var(--spacing-lg);
+        color: var(--primary);
+      }
+      .legal-content p {
+        margin-bottom: var(--spacing-md);
+      }
+      .last-updated {
+        color: var(--text-secondary);
+        font-style: italic;
+        margin-bottom: var(--spacing-lg);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- UNIFIED HEADER -->
+    <header class="sticky-header">
+      <nav class="navbar container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-desktop"></i> PC Builder Pro
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item-dropdown">
+            <a href="index.html" class="nav-link">Home <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <a href="index.html" class="dropdown-item"><i class="fas fa-house"></i> Home 1</a>
+              <a href="home-v2.html" class="dropdown-item"><i class="fas fa-bolt"></i> Home 2</a>
+            </div>
+          </li>
+          <li><a href="products.html" class="nav-link">Components</a></li>
+          <li><a href="blogs.html" class="nav-link">Blog & Guides</a></li>
+          <li><a href="aboutus.html" class="nav-link">About Us</a></li>
+          <li class="mobile-only">
+            <a href="#" id="themeToggleMobile" class="nav-link">
+              <i class="fas fa-moon"></i> Theme
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="#" id="rtlToggleMobile" class="nav-link">
+              <i class="fas fa-language"></i> RTL
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="cart.html" class="nav-link">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-user"></i> Dashboard
+            </a>
+          </li>
+        </ul>
+        <button class="hamburger" id="hamburger-menu" title="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="header-actions">
+          <div class="cart-icon" onclick="window.location.href = 'cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </div>
+          <button id="themeToggleHeader" class="header-btn" title="Toggle Theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="rtlToggleHeader" class="header-btn" title="Toggle RTL">
+            <i class="fas fa-language"></i>
+          </button>
+          <a href="dashboard.html" class="header-btn" title="Dashboard">
+            <i class="fas fa-user"></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="legal-section container">
+      <div class="legal-content">
+        <h1>Terms and Services</h1>
+        <p class="last-updated">Last Updated: February 14, 2026</p>
+        
+        <h2>1. Acceptance of Terms</h2>
+        <p>By accessing and using PC Builder Pro, you agree to be bound by these terms and conditions. If you do not agree, please do not use our services.</p>
+        
+        <h2>2. Custom Builds</h2>
+        <p>All custom PC builds are assembled with care. Specifications are subject to component availability. We reserve the right to suggest equivalent alternatives if a specific part is out of stock.</p>
+        
+        <h2>3. Pricing and Payment</h2>
+        <p>Prices are subject to change without notice. Full payment is required before assembly begins. We accept major credit cards and secure online payments.</p>
+        
+        <h2>4. Shipping and Delivery</h2>
+        <p>We take extreme care in packaging. Delivery times are estimates. Risk of loss passes to the customer upon delivery to the carrier.</p>
+        
+        <h2>5. Warranty and Returns</h2>
+        <p>Custom builds come with a 3-year limited warranty. Returns are accepted within 30 days for components, subject to a restocking fee for opened items.</p>
+      </div>
+    </main>
+
+    <!-- UNIFIED FOOTER -->
+    <footer class="simple-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="index.html" class="logo mb-3 d-inline-block">
+              <i class="fas fa-desktop"></i> PC Builder Pro
+            </a>
+            <p>Premium custom PC building service with expert support and high-quality components.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links-col">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Components</a></li>
+              <li><a href="blogs.html">Blog & Guides</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="terms-and-services.html">Terms & Services</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p><i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Avenue, Silicon Valley, CA 94025</p>
+            <p><i class="fas fa-phone mr-2"></i> 1-800-PC-BUILD</p>
+            <p><i class="fas fa-envelope mr-2"></i> support@pcbuilderpro.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ASR PC BUILDER PRO. All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js" defer></script>
+    <script src="navigation.js"></script>
+    <script src="theme.js"></script>
+  </body>
+</html>

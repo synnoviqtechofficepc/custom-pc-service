@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard -</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="responsive.css" />
+    <!-- Add these CSS files -->
+    <link rel="stylesheet" href="theme-toggle.css" />
+    <link rel="stylesheet" href="theme-override.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Dashboard Specific Styles */
+      .dashboard-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Sidebar */
+      .dashboard-sidebar {
+        width: 250px;
+        background: var(--bg-surface);
+        color: var(--text-main);
+        padding: var(--spacing-lg) 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        overflow-y: auto;
+        z-index: 1000;
+        transition: transform 0.3s ease;
+        border-right: 1px solid var(--border-color);
+      }
+
+      .sidebar-header {
+        padding: 0 var(--spacing-lg) var(--spacing-lg);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        margin-top: var(--spacing-md);
+      }
+
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+        background: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+      }
+
+      .sidebar-menu {
+        list-style: none;
+        padding: var(--spacing-lg) 0;
+      }
+
+      .menu-item {
+        margin-bottom: var(--spacing-xs);
+      }
+
+      .menu-link {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md) var(--spacing-lg);
+        color: var(--text-secondary, #64748b);
+        text-decoration: none;
+        transition: all 0.3s;
+        position: relative;
+      }
+
+      .menu-link:hover,
+      .menu-link.active {
+        background: rgba(59, 130, 246, 0.1);
+        color: var(--primary);
+        border-left: 4px solid var(--primary);
+      }
+
+      .menu-icon {
+        width: 20px;
+        text-align: center;
+      }
+
+      .badge {
+        position: absolute;
+        right: var(--spacing-lg);
+        background: var(--primary);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+      }
+
+      /* Main Content */
+      .dashboard-main {
+        flex: 1;
+        background: var(--bg-body);
+        margin-left: 250px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dashboard-header {
+        background: var(--bg-surface);
+        padding: var(--spacing-md) var(--spacing-lg);
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+      }
+
+      .notification-bell {
+        position: relative;
+        cursor: pointer;
+      }
+
+      .notification-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: var(--danger);
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 0.7rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Dashboard Content */
+      .dashboard-content {
+        padding: var(--spacing-md);
+        flex: 1;
+        width: 100%;
+        max-width: 100%;
+        padding-bottom: 3rem;
+      }
+
+      /* Dashboard Sections */
+      .dashboard-section {
+        display: none;
+      }
+
+      .dashboard-section.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Stats Cards */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .stat-card {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-lg);
+        box-shadow: var(--shadow-sm);
+        border-top: 4px solid var(--primary);
+      }
+
+      .stat-card.warning {
+        border-top-color: var(--warning);
+      }
+
+      .stat-card.success {
+        border-top-color: var(--success);
+      }
+
+      .stat-card.info {
+        border-top-color: var(--primary);
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark);
+      }
+
+      .stat-label {
+        color: var(--secondary);
+        font-size: 0.9rem;
+      }
+
+      .stat-trend {
+        font-size: 0.9rem;
+        margin-top: var(--spacing-sm);
+      }
+
+      .builder-container {
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-md);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 1rem;
+      }
+
+      .builder-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--spacing-md);
+      }
+
+      .component-categories {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .category-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: var(--spacing-md);
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 120px;
+      }
+
+      .category-card:hover,
+      .category-card.active {
+        border-color: var(--primary);
+        background: rgba(59, 130, 246, 0.05);
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .category-icon {
+        font-size: 1.5rem;
+        color: var(--primary);
+        margin-bottom: var(--spacing-xs);
+      }
+
+      .category-card h4 {
+        margin-bottom: 2px;
+        font-size: 0.9rem;
+      }
+
+      .category-card p {
+        font-size: 0.75rem;
+      }
+
+      .components-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: var(--spacing-md);
+      }
+
+      .component-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        transition: transform 0.3s ease;
+      }
+
+      .component-card:hover {
+        transform: translateY(-5px);
+      }
+
+      @media (max-width: 992px) {
+        .component-categories {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .component-categories {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .builder-content-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: var(--spacing-md);
+        align-items: start;
+      }
+
+      .selected-components {
+        background: var(--bg-light);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-md);
+        border: 1px solid var(--border-color);
+        position: sticky;
+        top: 100px;
+      }
+      @media (max-width: 1100px) {
+        .builder-content-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        .selected-components {
+          position: static;
+          margin-top: var(--spacing-xl);
+        }
+      }
+
+      .component-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--spacing-md);
+        background: var(--bg-surface);
+        border-radius: var(--radius-md);
+        margin-bottom: var(--spacing-sm);
+        border: 1px solid var(--border-color);
+      }
+
+      /* Single Column Order Tracking */
+      .timeline {
+        position: relative;
+        max-width: 900px;
+        margin: 2rem 0;
+        padding-left: 50px;
+      }
+
+      .timeline::after {
+        content: '';
+        position: absolute;
+        width: 3px;
+        background: var(--border-color);
+        top: 0;
+        bottom: 0;
+        left: 20px;
+      }
+
+      .timeline-item {
+        position: relative;
+        width: 100%;
+        margin-bottom: 3rem;
+      }
+
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: var(--primary);
+        border: 4px solid var(--bg-body);
+        border-radius: 50%;
+        left: -40px;
+        top: 20px;
+        z-index: 2;
+      }
+
+      .timeline-content {
+        padding: var(--spacing-xl);
+        background: var(--bg-surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+        transition: transform 0.3s ease;
+      }
+
+      .timeline-content:hover {
+        transform: translateX(10px);
+      }
+
+      .order-progress {
+        margin: 2rem 0;
+        background: var(--bg-light);
+        padding: 1.5rem;
+        border-radius: var(--radius-md);
+      }
+
+      /* Wishlist */
+      .wishlist-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: var(--spacing-lg);
+      }
+
+      .wishlist-actions {
+        display: flex;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-md);
+      }
+
+      /* Settings */
+      .settings-tabs {
+        display: flex;
+        border-bottom: 2px solid #e2e8f0;
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .settings-tab {
+        padding: var(--spacing-md) var(--spacing-xl);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        color: var(--secondary);
+      }
+
+      .settings-tab.active {
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+      }
+
+      .settings-form {
+        max-width: 600px;
+      }
+
+      /* Mobile Sidebar Toggle */
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text-main, var(--dark));
+        padding: 5px;
+        position: relative;
+        z-index: 1001;
+      }
+      .hamburger i {
+        color: inherit;
+      }
+
+      /* Welcome Message */
+      .welcome-message {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+        color: white;
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-xl);
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .welcome-message h1 {
+        font-size: 2.5rem;
+        margin-bottom: var(--spacing-sm);
+      }
+
+      .welcome-message p {
+        opacity: 0.9;
+        font-size: 1.1rem;
+      }
+
+      /* Logout Button */
+      .logout-btn {
+        color: #fca5a5 !important;
+      }
+
+      .logout-btn:hover {
+        background: #7f1d1d !important;
+        color: white !important;
+      }
+
+      @media (max-width: 768px) {
+        .dashboard-sidebar {
+          position: fixed;
+          top: 0;
+          left: -100%;
+          width: 280px;
+          height: 100vh;
+          z-index: 2000;
+          transition: left 0.3s ease;
+        }
+
+        .dashboard-sidebar.active {
+          left: 0;
+        }
+
+        .dashboard-main {
+          margin-left: 0;
+        }
+
+        .hamburger {
+          display: block !important;
+        }
+
+        .dashboard-header {
+          position: relative;
+        }
+
+        .timeline::after {
+          left: 20px;
+        }
+
+        .timeline-item {
+          padding-left: 0;
+        }
+
+        .timeline-item::before {
+          left: -40px;
+        }
+      }
+
+      /* Add overlay for mobile sidebar */
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1999;
+      }
+
+      .sidebar-overlay.active {
+        display: block;
+      }
+
+      /* Notification */
+      .notification {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--success);
+        color: white;
+        padding: 1rem;
+        border-radius: var(--radius-md);
+        z-index: 2000;
+        animation: slideIn 0.3s ease;
+        max-width: 300px;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideOut {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+      }
+
+
+      /* Ensure footer is visible in dashboard with proper contrast */
+      .simple-footer {
+        background-color: #020617 !important;
+        color: #cbd5e1 !important;
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        margin-top: 3rem;
+        padding: 3rem 0;
+      }
+      .simple-footer h4 {
+        color: #ffffff !important;
+      }
+      .simple-footer p {
+        color: #94a3b8 !important;
+      }
+      .simple-footer a {
+        color: #cbd5e1 !important;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .simple-footer a:hover {
+        color: var(--primary) !important;
+      }
+      .simple-footer .footer-links-col {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        gap: 0.5rem 2.5rem;
+        justify-content: center;
+      }
+      .simple-footer .footer-links-col li {
+        margin-bottom: 0;
+        text-align: left;
+      }
+      .simple-footer .footer-col h4 {
+        text-align: center;
+      }
+      /* But we only want it for the quick links, so let's be more specific */
+      .simple-footer .footer-col:has(.footer-links-col) h4 {
+        text-align: center;
+      }
+      .simple-footer .footer-bottom {
+        border-top: 1px solid #1a2333;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        text-align: center;
+        width: 100%;
+        flex: 0 0 100%;
+      }
+
+      @media (max-width: 768px) {
+        /* Hide header when sidebar is active */
+        .dashboard-sidebar.active ~ .dashboard-main .dashboard-header {
+          display: none !important;
+        }
+
+        /* Hide header icons on mobile */
+        .dashboard-header .header-actions {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h2><i class="fas fa-desktop"></i> PC Builder Pro</h2>
+          <div class="user-info">
+            <div class="user-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div>
+              <h4 id="userNameDisplay">Loading...</h4>
+              <p class="text-secondary" id="userEmailDisplay">Member</p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li class="menu-item">
+            <a href="index.html" class="menu-link">
+              <span class="menu-icon"><i class="fas fa-home"></i></span>
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a
+              href="#dashboard"
+              class="menu-link active"
+              data-section="dashboard"
+            >
+              <span class="menu-icon"
+                ><i class="fas fa-tachometer-alt"></i
+              ></span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#pc-builder" class="menu-link" data-section="pc-builder">
+              <span class="menu-icon"><i class="fas fa-tools"></i></span>
+              <span>PC Builder</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#orders" class="menu-link" data-section="orders">
+              <span class="menu-icon"><i class="fas fa-shopping-bag"></i></span>
+              <span>Orders & Tracking</span>
+              <span class="badge">2</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="cart.html" class="menu-link">
+              <span class="menu-icon"><i class="fas fa-shopping-cart"></i></span>
+              <span>Cart</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#settings" class="menu-link" data-section="settings">
+              <span class="menu-icon"><i class="fas fa-cog"></i></span>
+              <span>Settings</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#" id="themeToggleMobile" class="menu-link">
+              <span class="menu-icon"><i class="fas fa-moon"></i></span>
+              <span>Theme</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#" id="rtlToggleMobile" class="menu-link">
+              <span class="menu-icon"><i class="fas fa-language"></i></span>
+              <span>RTL</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#" class="menu-link logout-btn" id="logoutBtn" onclick="handleLogout(event)">
+              <span class="menu-icon"><i class="fas fa-sign-out-alt"></i></span>
+              <span>Logout</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <!-- UNIFIED HEADER -->
+        <header class="dashboard-header">
+          <div class="d-flex align-center">
+            <button class="hamburger" id="hamburger-menu">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1 id="dashboardTitle" class="ml-2">Dashboard Overview</h1>
+          </div>
+
+          <div class="header-actions">
+            <a href="index.html" class="header-btn" title="Back to Home">
+              <i class="fas fa-home"></i>
+            </a>
+            <button id="themeToggleHeader" class="header-btn" title="Toggle Theme">
+              <i class="fas fa-moon"></i>
+            </button>
+            <button id="rtlToggleHeader" class="header-btn" title="Toggle RTL">
+              <i class="fas fa-language"></i>
+            </button>
+            <div class="notification-bell" id="notificationBell">
+              <i class="fas fa-bell"></i>
+              <span class="notification-badge">3</span>
+            </div>
+            <div class="cart-icon" onclick="window.location.href = 'cart.html'">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+          <!-- Welcome Message -->
+          <div class="welcome-message" id="welcomeMessage">
+            <h1>Welcome back, <span id="welcomeUserName">User</span>! 👋</h1>
+            <p>Ready to build your next dream PC? Let's get started!</p>
+          </div>
+
+          <!-- Dashboard Overview Section -->
+          <section id="dashboard" class="dashboard-section active">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-number">$0</div>
+                <div class="stat-label">Total Spent</div>
+                <div class="stat-trend text-success">
+                  <i class="fas fa-arrow-up"></i> Start building!
+                </div>
+              </div>
+
+              <div class="stat-card warning">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Active Orders</div>
+                <div class="stat-trend">
+                  <i class="fas fa-clock"></i> No orders yet
+                </div>
+              </div>
+
+              <div class="stat-card success">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Completed Builds</div>
+                <div class="stat-trend">Start your first build</div>
+              </div>
+
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-2 gap-3 mb-4">
+              <div class="card">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions mt-2">
+                  <button
+                    class="btn btn-primary mb-1"
+                    onclick="switchSection('pc-builder')"
+                  >
+                    <i class="fas fa-plus"></i> Start New Build
+                  </button>
+                  <button
+                    class="btn btn-outline mb-1"
+                    onclick="switchSection('orders')"
+                  >
+                    <i class="fas fa-truck"></i> Track Orders
+                  </button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>Getting Started</h3>
+                <div class="activity-list mt-2">
+                  <div class="activity-item">
+                    <i class="fas fa-user-check text-primary"></i>
+                    <span>Account created successfully</span>
+                    <small class="text-secondary">Just now</small>
+                  </div>
+                  <div class="activity-item">
+                    <i class="fas fa-tools text-success"></i>
+                    <span>Start building your first PC</span>
+                    <small class="text-secondary">Click below</small>
+                  </div>
+                  <div class="activity-item">
+                    <i class="fas fa-star text-warning"></i>
+                    <span>Complete your profile</span>
+                    <small class="text-secondary">Earn 50 points</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Getting Started Guide -->
+            <div class="card mt-4">
+              <h2>How to Get Started</h2>
+              <div class="grid grid-3 mt-3">
+                <div class="step-card">
+                  <div class="step-number">1</div>
+                  <h4>Explore Components</h4>
+                  <p>
+                    Browse through thousands of PC components from top brands
+                  </p>
+                </div>
+                <div class="step-card">
+                  <div class="step-number">2</div>
+                  <h4>Build Your PC</h4>
+                  <p>
+                    Use our PC Builder tool to create your custom configuration
+                  </p>
+                </div>
+                <div class="step-card">
+                  <div class="step-number">3</div>
+                  <h4>Order & Track</h4>
+                  <p>Place your order and track assembly in real-time</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PC Builder Section -->
+          <section id="pc-builder" class="dashboard-section">
+            <div class="builder-container">
+              <div class="builder-header">
+                <h2>PC Configuration Builder</h2>
+                <div>
+                  <button class="btn btn-outline" onclick="saveBuild()">
+                    <i class="fas fa-save"></i> Save Build
+                  </button>
+                  <button
+                    class="btn btn-primary ml-2"
+                    onclick="checkCompatibility()"
+                  >
+                    <i class="fas fa-check-circle"></i> Check Compatibility
+                  </button>
+                </div>
+              </div>
+
+              <div class="component-categories">
+                <div class="category-card active" data-category="cpu">
+                  <div class="category-icon">
+                    <i class="fas fa-microchip"></i>
+                  </div>
+                  <h4>CPU</h4>
+                  <p class="text-secondary">Processor</p>
+                </div>
+
+                <div class="category-card" data-category="gpu">
+                  <div class="category-icon">
+                    <i class="fas fa-video"></i>
+                  </div>
+                  <h4>GPU</h4>
+                  <p class="text-secondary">Graphics Card</p>
+                </div>
+
+                <div class="category-card" data-category="ram">
+                  <div class="category-icon">
+                    <i class="fas fa-memory"></i>
+                  </div>
+                  <h4>RAM</h4>
+                  <p class="text-secondary">Memory</p>
+                </div>
+
+                <div class="category-card" data-category="storage">
+                  <div class="category-icon">
+                    <i class="fas fa-hdd"></i>
+                  </div>
+                  <h4>Storage</h4>
+                  <p class="text-secondary">SSD/HDD</p>
+                </div>
+
+                <div class="category-card" data-category="motherboard">
+                  <div class="category-icon">
+                    <i class="fas fa-server"></i>
+                  </div>
+                  <h4>Motherboard</h4>
+                  <p class="text-secondary">Mainboard</p>
+                </div>
+
+                <div class="category-card" data-category="psu">
+                  <div class="category-icon">
+                    <i class="fas fa-plug"></i>
+                  </div>
+                  <h4>PSU</h4>
+                  <p class="text-secondary">Power Supply</p>
+                </div>
+              </div>
+
+              <div class="builder-content-grid">
+                <div class="components-grid" id="componentsList">
+                  <!-- Components will be loaded here -->
+                  <div class="component-placeholder">
+                    <p class="text-center text-secondary">
+                      Select a category to browse components
+                    </p>
+                  </div>
+                </div>
+
+                <aside class="selected-components">
+                  <h3>Your Build</h3>
+                  <div class="build-summary" id="buildSummary">
+                    <p class="text-secondary">No components selected yet</p>
+                  </div>
+
+                  <div class="compatibility-check mt-3" id="compatibilityCheck">
+                    <!-- Compatibility warnings will appear here -->
+                  </div>
+
+                  <div class="build-total mt-3">
+                    <h4>Total: <span id="buildTotal">$0</span></h4>
+                    <button class="btn btn-primary w-100 mb-2" onclick="addToCart()">
+                      <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                    <button class="btn btn-outline w-100" onclick="saveBuild()">
+                       <i class="fas fa-save"></i> Save Build
+                    </button>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <!-- Order Tracking Section -->
+          <section id="orders" class="dashboard-section">
+            <div class="d-flex justify-between align-center mb-4">
+               <div>
+                  <h2>Order Tracking</h2>
+                  <p class="text-secondary">Track your current orders in real-time</p>
+               </div>
+               <button class="btn btn-outline"><i class="fas fa-history"></i> Order History</button>
+            </div>
+
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-content">
+                  <div class="d-flex justify-between align-center mb-3">
+                    <div class="d-flex align-center gap-3">
+                      <div class="badge badge-success-subtle p-2 rounded-circle"><i class="fas fa-check text-success"></i></div>
+                      <div>
+                        <h4 class="mb-0">Order #PC-2024-001</h4>
+                        <small class="text-secondary">Gaming PC Hub - Intel i7 + RTX 4070</small>
+                      </div>
+                    </div>
+                    <span class="badge badge-success">Delivered</span>
+                  </div>
+                  
+                  <div class="order-progress">
+                    <div class="progress-steps">
+                      <div class="step completed">Ordered <br><small>Oct 1</small></div>
+                      <div class="step completed">Assembly <br><small>Oct 2</small></div>
+                      <div class="step completed">Testing <br><small>Oct 3</small></div>
+                      <div class="step completed">Shipped <br><small>Oct 4</small></div>
+                      <div class="step completed">Delivered <br><small>Oct 5</small></div>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline btn-sm">View Full Details</button>
+                    <button class="btn btn-primary btn-sm"><i class="fas fa-star"></i> Leave Review</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-content">
+                  <div class="d-flex justify-between align-center mb-3">
+                    <div class="d-flex align-center gap-3">
+                      <div class="badge badge-warning-subtle p-2 rounded-circle"><i class="fas fa-tools text-warning"></i></div>
+                      <div>
+                        <h4 class="mb-0">Order #PC-2024-002</h4>
+                        <small class="text-secondary">Workstation Pro - AMD Ryzen 9 + RTX 4090</small>
+                      </div>
+                    </div>
+                    <span class="badge badge-warning">In Assembly</span>
+                  </div>
+
+                  <div class="order-progress">
+                    <div class="progress-steps">
+                      <div class="step completed">Ordered <br><small>Oct 10</small></div>
+                      <div class="step active">Assembly <br><small>In Progress</small></div>
+                      <div class="step">Testing</div>
+                      <div class="step">Shipped</div>
+                      <div class="step">Delivered</div>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-primary btn-sm">
+                      <i class="fas fa-camera"></i> View Live Assembly Stream
+                    </button>
+                    <button class="btn btn-outline btn-sm">Contact Builder</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+
+          <!-- Settings Section -->
+          <section id="settings" class="dashboard-section">
+            <h2>Account Settings</h2>
+
+            <div class="settings-tabs">
+              <button class="settings-tab active" data-tab="profile">
+                Profile
+              </button>
+              <button class="settings-tab" data-tab="security">Security</button>
+              <button class="settings-tab" data-tab="notifications">
+                Notifications
+              </button>
+              <button class="settings-tab" data-tab="billing">Billing</button>
+            </div>
+
+            <div class="settings-content" id="settingsContent">
+              <div class="settings-form" id="profileTab">
+                <h3>Personal Information</h3>
+                <div class="form-group mb-3">
+                  <label class="form-label">Full Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="profileName"
+                    value="User"
+                  />
+                </div>
+                <div class="form-group mb-3">
+                  <label class="form-label">Email Address</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="profileEmail"
+                    value="user@example.com"
+                  />
+                </div>
+                <div class="form-group mb-4">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" id="profilePhone" />
+                </div>
+                <button class="btn btn-primary" onclick="saveProfile()">
+                  Save Profile Changes
+                </button>
+              </div>
+            </div>
+          </section>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="dashboard.js"></script>
+    <!-- UNIFIED FOOTER -->
+    <footer class="simple-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: About -->
+          <div class="footer-col">
+            <a href="index.html" class="logo mb-3 d-inline-block">
+              <i class="fas fa-desktop"></i> PC Builder Pro
+            </a>
+            <p>
+              Premium custom PC building service with expert support and
+              high-quality components.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links-col">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Components</a></li>
+              <li><a href="blogs.html">Blog & Guides</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="terms-and-services.html">Terms & Services</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="404.html">404 Error</a></li>
+            </ul>
+          </div>
+          <!-- Column 3: Contact -->
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>
+              <i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Avenue,
+              Silicon Valley, CA 94025
+            </p>
+            <p><i class="fas fa-phone mr-2"></i> 1-800-PC-BUILD</p>
+            <p><i class="fas fa-envelope mr-2"></i> support@pcbuilderpro.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ASR PC BUILDER PRO. All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+    <script src="theme.js"></script>
+  </body>
+</html>

@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - PC Builder Pro</title>
+    <link rel="stylesheet" href="stylelo.css">
+
+    <link rel="stylesheet" href="style.css" />
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="responsive.css" />
+    <!-- Add these CSS files -->
+    <link rel="stylesheet" href="theme-toggle.css">
+    <link rel="stylesheet" href="theme-override.css">
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* About Page Specific Styles */
+      .about-hero {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: var(--spacing-xl) 0;
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .stats-section {
+        background: var(--primary);
+        color: white;
+        padding: var(--spacing-xl) 0;
+        margin: var(--spacing-xl) 0;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--spacing-xl);
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: var(--spacing-sm);
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--spacing-xl);
+        margin: var(--spacing-xl) 0;
+      }
+
+      .team-card {
+        text-align: center;
+      }
+
+      .team-card h3 {
+        color: var(--text-main, #1e293b);
+      }
+
+      .team-card p {
+        color: var(--text-muted, #64748b);
+      }
+
+      .team-avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin: 0 auto var(--spacing-md);
+        background: var(--bg-light, #f8fafc);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        color: var(--primary);
+        border: 3px solid var(--border-color, #e2e8f0);
+      }
+
+      .process-steps {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin: var(--spacing-xl) 0;
+        flex-wrap: wrap;
+        gap: var(--spacing-lg);
+      }
+
+      .process-steps::before {
+        content: '';
+        position: absolute;
+        top: 40px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--border-color, #e2e8f0);
+        z-index: 1;
+      }
+
+      .process-step {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .process-step h4 {
+        color: var(--text-main, #1e293b);
+      }
+
+      .process-step p {
+        color: var(--text-muted, #64748b);
+      }
+
+      .step-number {
+        width: 80px;
+        height: 80px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0 auto var(--spacing-md);
+      }
+
+      .quality-badges {
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-xl);
+        flex-wrap: wrap;
+        margin: var(--spacing-xl) 0;
+      }
+
+      .quality-badge {
+        text-align: center;
+        padding: var(--spacing-lg);
+        border: 2px solid var(--border-color, #e2e8f0);
+        border-radius: var(--radius-lg);
+        min-width: 200px;
+        background: var(--bg-surface, white);
+      }
+
+      .quality-badge h4 {
+        color: var(--text-main, #1e293b);
+      }
+
+      .quality-badge p {
+        color: var(--text-muted, #64748b);
+      }
+
+      .quality-icon {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: var(--spacing-md);
+      }
+
+      .map-container {
+        height: 400px;
+        background: var(--bg-light, #f8fafc);
+        border-radius: var(--radius-lg);
+        margin: var(--spacing-xl) 0;
+        overflow: hidden;
+        border: 1px solid var(--border-color, #e2e8f0);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--spacing-xl);
+      }
+
+      .contact-card {
+        padding: var(--spacing-xl);
+        background: var(--bg-surface, white);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        text-align: center;
+        border: 1px solid var(--border-color, #e2e8f0);
+      }
+
+      .contact-card h3 {
+        color: var(--text-main, #1e293b);
+      }
+
+      .contact-card p {
+        color: var(--text-muted, #64748b);
+      }
+
+      .contact-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: var(--spacing-md);
+      }
+
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: var(--spacing-xl) auto;
+        padding-left: var(--spacing-xl);
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--primary);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: var(--spacing-xl);
+        padding-left: var(--spacing-lg);
+      }
+
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -10px;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        background: var(--primary);
+        border-radius: 50%;
+        border: 4px solid var(--bg-body, white);
+      }
+
+      .timeline-item h3 {
+        color: var(--text-main, #1e293b);
+      }
+
+      .timeline-item p {
+        color: var(--text-muted, #64748b);
+      }
+
+      .timeline-date {
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: var(--spacing-sm);
+      }
+
+      /* Dark theme specific fixes */
+      [data-theme='dark'] .team-avatar {
+        background: #334155;
+        border-color: #475569;
+      }
+
+      [data-theme='dark'] .quality-badge {
+        background: #1e293b;
+        border-color: #334155;
+      }
+
+      [data-theme='dark'] .contact-card {
+        background: #1e293b;
+        border-color: #334155;
+      }
+
+      [data-theme='dark'] .map-container {
+        background: #334155;
+        border-color: #475569;
+      }
+
+      [data-theme='dark'] .process-steps::before {
+        background: #475569;
+      }
+
+      [data-theme='dark'] .timeline-item::before {
+        border-color: #0f172a;
+      }
+
+      [data-theme='dark'] .team-card h3,
+      [data-theme='dark'] .process-step h4,
+      [data-theme='dark'] .quality-badge h4,
+      [data-theme='dark'] .contact-card h3,
+      [data-theme='dark'] .timeline-item h3 {
+        color: #f1f5f9;
+      }
+
+      [data-theme='dark'] .team-card p,
+      [data-theme='dark'] .process-step p,
+      [data-theme='dark'] .quality-badge p,
+      [data-theme='dark'] .contact-card p,
+      [data-theme='dark'] .timeline-item p {
+        color: #cbd5e1;
+      }
+
+      /* Section headings */
+      .container > h2 {
+        color: var(--text-main, #1e293b);
+      }
+
+      .container > p {
+        color: var(--text-muted, #64748b);
+      }
+
+      [data-theme='dark'] .container > h2 {
+        color: #f1f5f9;
+      }
+
+      [data-theme='dark'] .container > p {
+        color: #cbd5e1;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- UNIFIED HEADER -->
+    <header class="sticky-header">
+      <nav class="navbar container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-desktop"></i> PC Builder Pro
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item-dropdown">
+            <a href="index.html" class="nav-link">Home <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <a href="index.html" class="dropdown-item"><i class="fas fa-house"></i> Home 1</a>
+              <a href="home-v2.html" class="dropdown-item"><i class="fas fa-bolt"></i> Home 2</a>
+            </div>
+          </li>
+          <li><a href="products.html" class="nav-link">Components</a></li>
+          <li><a href="blogs.html" class="nav-link">Blog & Guides</a></li>
+          <li><a href="aboutus.html" class="nav-link active">About Us</a></li>
+          <li class="mobile-only">
+            <a href="#" id="themeToggleMobile" class="nav-link">
+              <i class="fas fa-moon"></i> Theme
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="#" id="rtlToggleMobile" class="nav-link">
+              <i class="fas fa-language"></i> RTL
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="cart.html" class="nav-link">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="mobile-only">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-user"></i> Dashboard
+            </a>
+          </li>
+        </ul>
+
+        <button class="hamburger" id="hamburger-menu" title="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="header-actions">
+          <div class="cart-icon" onclick="window.location.href = 'cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </div>
+          <button id="themeToggleHeader" class="header-btn" title="Toggle Theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="rtlToggleHeader" class="header-btn" title="Toggle RTL">
+            <i class="fas fa-language"></i>
+          </button>
+          <a href="dashboard.html" class="header-btn" title="Dashboard">
+            <i class="fas fa-user"></i>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+      <div class="container">
+        <h1>Building Dreams, One PC at a Time</h1>
+        <p class="mt-2" style="max-width: 600px; margin: 0 auto">
+          Since 2015, we've been passionate about creating custom PCs that
+          exceed expectations. From gaming rigs to workstations, we build with
+          precision and care.
+        </p>
+      </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="container">
+      <div class="grid grid-2 gap-4 align-center">
+        <div>
+          <h2>Our Story</h2>
+          <p class="mt-2">
+            PC Builder Pro started in a small garage with a simple mission: to
+            make custom PC building accessible to everyone. What began as a
+            passion project between friends has grown into a trusted name in the
+            industry.
+          </p>
+          <p class="mt-2">
+            Today, we operate from a state-of-the-art facility with a team of
+            expert builders, but we've never lost that garage-level passion for
+            perfection.
+          </p>
+          <a href="#contact" class="btn btn-primary mt-3">
+            <i class="fas fa-handshake"></i> Get in Touch
+          </a>
+        </div>
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Our Facility"
+            style="width: 100%; border-radius: var(--radius-lg)"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">15,000+</div>
+            <div class="stat-label">PCs Built</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">9</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Team Members</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">99.2%</div>
+            <div class="stat-label">Customer Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="container">
+      <h2 class="text-center">Meet Our Leadership Team</h2>
+      <p class="text-center text-secondary mt-2">
+        Expert builders and passionate tech enthusiasts
+      </p>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <h3>ABISHEK SRIVATSAN</h3>
+          <p class="text-secondary">CEO & Founder</p>
+          <p>Former professional esports player turned PC builder</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <h3>MUTHRAJ S</h3>
+          <p class="text-secondary">Head of Engineering</p>
+          <p>15+ years in hardware engineering and thermal design</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <h3>HARISH G K</h3>
+          <p class="text-secondary">Lead Builder</p>
+          <p>Master of cable management and custom loops</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assembly Process -->
+    <section class="container">
+      <h2 class="text-center">Our Assembly Process</h2>
+      <p class="text-center text-secondary mt-2">
+        Every PC goes through our rigorous 7-step process
+      </p>
+
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <h4>Component Selection</h4>
+          <p>Hand-picked parts for optimal performance</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <h4>Assembly</h4>
+          <p>Professional assembly with anti-static gear</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <h4>Cable Management</h4>
+          <p>Sleeved cables and clean routing</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <h4>Testing</h4>
+          <p>24-hour stress test and benchmarks</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quality Assurance -->
+    <section class="container">
+      <h2 class="text-center">Quality Assurance</h2>
+      <p class="text-center text-secondary mt-2">
+        We don't compromise on quality
+      </p>
+
+      <div class="quality-badges">
+        <div class="quality-badge">
+          <div class="quality-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h4>3-Year Warranty</h4>
+          <p>Comprehensive coverage on all builds</p>
+        </div>
+
+        <div class="quality-badge">
+          <div class="quality-icon">
+            <i class="fas fa-thermometer-half"></i>
+          </div>
+          <h4>Thermal Testing</h4>
+          <p>Stress tested under load conditions</p>
+        </div>
+
+        <div class="quality-badge">
+          <div class="quality-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h4>Burn-in Testing</h4>
+          <p>24-hour continuous operation test</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company Timeline -->
+    <section class="container">
+      <h2 class="text-center">Our Journey</h2>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2015</div>
+          <h3>Founded in Garage</h3>
+          <p>Started building PCs for friends and local gamers</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2017</div>
+          <h3>First Retail Space</h3>
+          <p>Opened our first storefront with 5 employees</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2020</div>
+          <h3>Online Platform Launch</h3>
+          <p>Launched our website and configurator tool</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2024</div>
+          <h3>Current Operations</h3>
+          <p>50+ team members, 15,000+ PCs built</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="container" id="contact">
+      <h2 class="text-center">Get in Touch</h2>
+      <p class="text-center text-secondary mt-2">
+        We're here to help with your next build
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <h3>Visit Us</h3>
+          <p>TECH PARK,NEC </p>
+          <p>KOVILPATTI,THOOTHUKUDI</p>
+          <a href="#" class="btn btn-outline mt-2">Get Directions</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h3>Call Us</h3>
+          <p>Mon-Fri: 9AM-6PM PST</p>
+          <p>+91 8870573464 </p>
+          <a href="tel:+918870573464" class="btn btn-outline mt-2">Call Now</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h3>Email Us</h3>
+          <p>General: info@pcbuilderpro.com</p>
+          <p>Support: support@pcbuilderpro.com</p>
+          <a href="mailto:info@pcbuilderpro.com" class="btn btn-outline mt-2"
+            >Send Email</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Stats Counter Animation
+      function animateStats() {
+        const statNumbers = document.querySelectorAll('.stat-number')
+
+        statNumbers.forEach((stat) => {
+          const target = parseInt(stat.textContent)
+          let current = 0
+          const increment = target / 50
+          const timer = setInterval(() => {
+            current += increment
+            if (current >= target) {
+              stat.textContent = target.toLocaleString() + '+'
+              clearInterval(timer)
+            } else {
+              stat.textContent = Math.floor(current).toLocaleString()
+            }
+          }, 30)
+        })
+      }
+
+      // Initialize on scroll
+      let statsAnimated = false
+
+      function checkScroll() {
+        const statsSection = document.querySelector('.stats-section')
+        if (!statsAnimated && isElementInViewport(statsSection)) {
+          animateStats()
+          statsAnimated = true
+        }
+      }
+
+      function isElementInViewport(el) {
+        const rect = el.getBoundingClientRect()
+        return (
+          rect.top <=
+          (window.innerHeight || document.documentElement.clientHeight) * 0.75
+        )
+      }
+
+      window.addEventListener('scroll', checkScroll)
+      document.addEventListener('DOMContentLoaded', checkScroll)
+    </script>
+    <!-- UNIFIED FOOTER -->
+    <footer class="simple-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: About -->
+          <div class="footer-col">
+            <a href="index.html" class="logo mb-3 d-inline-block">
+              <i class="fas fa-desktop"></i> PC Builder Pro
+            </a>
+            <p>
+              Premium custom PC building service with expert support and
+              high-quality components.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links-col">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Components</a></li>
+              <li><a href="blogs.html">Blog & Guides</a></li>
+              <li><a href="aboutus.html">About Us</a></li>
+              <li><a href="terms-and-services.html">Terms & Services</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="404.html">404 Error</a></li>
+            </ul>
+          </div>
+          <!-- Column 3: Contact -->
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>
+              <i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Avenue,
+              Silicon Valley, CA 94025
+            </p>
+            <p><i class="fas fa-phone mr-2"></i> 1-800-PC-BUILD</p>
+            <p><i class="fas fa-envelope mr-2"></i> support@pcbuilderpro.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ASR PC BUILDER PRO. All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    function highlightCurrentPage() {
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+        });
+        
+        navLinks.forEach(link => {
+            const linkPath = link.getAttribute('href');
+            
+            if (currentPath.endsWith(linkPath)) {
+                link.classList.add('active');
+            }
+            
+            if (currentPath.endsWith('/') || currentPath.endsWith('/index.html')) {
+                if (linkPath === 'index.html') {
+                    link.classList.add('active');
+                }
+            }
+            
+            if (linkPath === currentPath || 
+                (currentPath === '' && linkPath === 'index.html') ||
+                (currentPath.includes(linkPath) && linkPath !== '' && linkPath !== '#')) {
+                link.classList.add('active');
+            }
+        });
+    }
+    
+    highlightCurrentPage();
+    window.addEventListener('popstate', highlightCurrentPage);
+});
+</script>
+<!-- Theme JavaScript -->
+<script src="navigation.js"></script>
+<script src="theme.js"></script>
+  </body>
+</html>
